@@ -1,0 +1,150 @@
+.hurtip-progress-card {
+    margin: 1.5rem 0;
+    padding: 1.2rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 0.6rem;
+    background: var(--md-default-bg-color);
+}
+
+.hurtip-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.hurtip-progress-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.hurtip-progress-percentage {
+    color: var(--md-primary-fg-color);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.hurtip-progress-track {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    border: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    appearance: none;
+    background: var(--md-default-fg-color--lightest);
+    accent-color: var(--md-primary-fg-color);
+}
+
+.hurtip-progress-track::-webkit-progress-bar {
+    background: var(--md-default-fg-color--lightest);
+    border-radius: 1rem;
+}
+
+.hurtip-progress-track::-webkit-progress-value {
+    background: var(--md-primary-fg-color);
+    border-radius: 1rem;
+    transition: width 0.25s ease;
+}
+
+.hurtip-progress-track::-moz-progress-bar {
+    background: var(--md-primary-fg-color);
+    border-radius: 1rem;
+}
+
+.hurtip-progress-count {
+    margin: 0.7rem 0;
+    font-size: 0.7rem;
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-chapter-completion {
+    margin: 2rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.hurtip-progress-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--md-primary-fg-color);
+    border-radius: 0.4rem;
+    background: var(--md-primary-fg-color);
+    color: var(--md-primary-bg-color);
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.hurtip-progress-button:hover {
+    opacity: 0.85;
+}
+
+.hurtip-progress-button.hurtip-completed {
+    background: transparent;
+    border-color: #22a06b;
+    color: #22a06b;
+}
+
+.hurtip-progress-reset {
+    padding: 0.3rem 0;
+    background: transparent;
+    color: var(--md-default-fg-color--light);
+    font: inherit;
+    font-size: 0.65rem;
+    cursor: pointer;
+}
+
+.hurtip-progress-reset:hover {
+    text-decoration: underline;
+}
+
+.hurtip-progress-button:focus-visible,
+.hurtip-progress-reset:focus-visible {
+    outline: 2px solid var(--md-accent-fg-color);
+    outline-offset: 3px;
+}
+
+.hurtip-progress-warning {
+    font-size: 0.7rem;
+    color: var(--md-default-fg-color--light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hurtip-progress-track,
+    .hurtip-progress-button {
+        transition: none;
+    }
+}
+
+/* Completed chapters in the learning navigation */
+
+:root {
+    --hurtip-completed-color: #16803d;
+}
+
+[data-md-color-scheme="slate"] {
+    --hurtip-completed-color: #4ade80;
+}
+
+.md-nav .md-nav__link.hurtip-nav-completed,
+.md-nav .md-nav__link.hurtip-nav-completed:hover,
+.md-nav .md-nav__link.hurtip-nav-completed .md-ellipsis {
+    color: var(--hurtip-completed-color) !important;
+    font-weight: 500;
+}
+
+.md-nav .md-nav__link.hurtip-nav-completed::after {
+    content: "\2713";
+    display: inline-block;
+    margin-left: 0.4rem;
+    color: var(--hurtip-completed-color);
+    font-weight: 600;
+    flex-shrink: 0;
+}

@@ -8,6 +8,8 @@ import tempfile
 from pathlib import Path
 
 from reading_time import generate_reading_times
+from learning_progress import generate_learning_progress
+from learning_resume import generate_learning_resume
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -325,6 +327,12 @@ def synchronize(branch):
 
         # Calculate individual and total reading times.
         generate_reading_times(staged)
+
+        # Generate individual learning progress controls.
+        generate_learning_progress(staged)
+
+        # Generate learning resume controls.
+        generate_learning_resume(staged)
 
         # Replace the generated documentation only after
         # all preparation steps have completed.

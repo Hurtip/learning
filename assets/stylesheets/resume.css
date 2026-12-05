@@ -1,0 +1,69 @@
+.hurtip-resume-card {
+    margin: 1.5rem 0;
+    padding: 1.2rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 0.6rem;
+    background: var(--md-default-bg-color);
+}
+
+.hurtip-resume-card[hidden] {
+    display: none !important;
+}
+
+.hurtip-resume-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-resume-title {
+    margin: 0.5rem 0 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.hurtip-resume-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.7rem;
+}
+
+.hurtip-resume-progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin-bottom: 1rem;
+    border: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    accent-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .hurtip-resume-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    border-radius: 0.4rem;
+    background: var(--md-primary-fg-color);
+    color: var(--md-primary-bg-color);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.md-typeset .hurtip-resume-link:hover {
+    opacity: 0.85;
+    color: var(--md-primary-bg-color);
+}
+
+.hurtip-resume-note {
+    margin-top: 0.8rem;
+    font-size: 0.65rem;
+    color: var(--md-default-fg-color--light);
+}
