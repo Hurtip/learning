@@ -1,0 +1,81 @@
+name: Synchronize and Deploy Hurtip Learning
+
+on:
+  push:
+    branches:
+      - main
+
+  repository_dispatch:
+    types:
+      - hurtip-docs-updated
+
+  schedule:
+    - cron: "17,47 * * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hurtip-learning-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Synchronize and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Hurtip Learning
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Validate Python scripts
+        run: |
+          python -m py_compile scripts/sync_docs.py
+          python -m py_compile scripts/reading_time.py
+
+      - name: Synchronize official Hurtip documentation
+        run: python scripts/sync_docs.py --branch main
+
+      - name: Build Hurtip Learning
+        run: zensical build
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy Hurtip Learning
+        id: deployment
+        uses: actions/deploy-pages@v4

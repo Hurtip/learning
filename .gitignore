@@ -1,0 +1,14 @@
+# Python
+.venv/
+.venv-test/
+__pycache__/
+*.py[cod]
+
+# Generated website
+site/
+
+# Synchronized documentation
+docs/
+
+# Cache
+.cache/
