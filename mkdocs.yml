@@ -1,0 +1,124 @@
+
+site_name: Hurtip Learning
+site_description: Aprenda, experimente e construa com a comunidade Hurtip.
+site_url: https://hurtip.github.io/learning/
+
+repo_name: Hurtip/learning
+repo_url: https://github.com/Hurtip/learning
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: pt-BR
+
+  palette:
+    # Default dark theme
+    - scheme: slate
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Ativar tema claro
+
+    # Optional light theme
+    - scheme: default
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: Ativar tema escuro
+
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search:
+      lang: pt
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+
+  - toc:
+      permalink: true
+
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.emoji
+
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Início: index.md
+
+  - Aprenda:
+      - Boas-vindas: beginners/WELCOME.md
+      - Conheça a trilha: beginners/README.md
+      - 00 — Antes de começar: beginners/00-before-starting.md
+      - 01 — Por onde começar?: beginners/01-getting-started.md
+      - 02 — Vamos criar algo?: beginners/02-first-program.md
+      - 03 — Aprendendo e criando com IA: beginners/03-learning-with-ai.md
+      - 04 — E quando o código não funciona?: beginners/04-debugging.md
+      - 05 — Criando código reutilizável: beginners/05-first-library.md
+      - 06 — Compartilhando o que você criou: beginners/06-publishing.md
+      - 07 — Você também pode fazer parte disso: beginners/07-contributing.md
+
+  - Inteligência artificial:
+      - Explore com a IA: beginners/using-ai.md
+
+  - Documentação:
+      - Primeiros passos: getting-started.md
+      - Referência da linguagem: language-reference.md
+
+      - Funcionalidades:
+          - Visão geral: features.md
+          - Variáveis e valores: features/variables-and-values.md
+          - Operadores e expressões: features/operators-and-expressions.md
+          - Controle de fluxo: features/control-flow.md
+          - Funções e escopos: features/functions-and-scopes.md
+          - Entrada e saída: features/console-io.md
+          - Bibliotecas nativas: features/native-libraries.md
+          - Interpretador: features/interpreter.md
+          - Roadmap: features/roadmap.md
+
+      - Arrays: arrays.md
+      - Módulos: modules.md
+      - Diagnósticos: diagnostics.md
+      - Extensão VS Code: vscode-extension.md
+
+  - Desenvolvimento:
+      - Arquitetura: architecture.md
+      - Compilação: development/BUILDING.md
+      - Testes: testing.md
+      - Suporte: development/SUPPORT.md
+
+      - Propostas:
+          - Visão geral: proposals/README.md
+          - Console I/O: proposals/0001-console-io.md
+          - Function Shadowing: proposals/0002-function-shadowing.md
+
+      - Revisões técnicas:
+          - Biblioteca Math: reviews/pr-8-math.md
+          - Biblioteca String: reviews/pr-14-strings.md
+
+  - Comunidade:
+      - Conheça a Hurtip: community/README.md
+      - Guia de contribuição: community/CONTRIBUTING.md
+      - Código de conduta: community/CODE_OF_CONDUCT.md
+      - Governança: community/GOVERNANCE.md
+      - Progressão de funções: governance/ROLE-PROGRESSION.md
+      - Política de revisão: governance/REVIEW-POLICY.md
+
+copyright: A Hurtip é do povo. De pessoas, para pessoas.
