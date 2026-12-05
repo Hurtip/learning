@@ -60,6 +60,15 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
 
+
+extra_css:
+  - assets/stylesheets/progress.css
+  - assets/stylesheets/resume.css
+
+extra_javascript:
+  - assets/javascripts/progress.js
+  - assets/javascripts/resume.js
+
 nav:
   - Início: index.md
 
