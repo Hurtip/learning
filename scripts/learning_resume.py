@@ -4,7 +4,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
 ASSETS_DIR = ROOT / "assets"
+
 
 START_MARKER = "<!-- learning-resume:start -->"
 END_MARKER = "<!-- learning-resume:end -->"
@@ -33,6 +35,10 @@ def create_resume_card():
 
     <div class="hurtip-resume-label">
         Continue de onde parou
+    </div>
+
+    <div class="hurtip-resume-stage"
+         data-hurtip-resume-track>
     </div>
 
     <div class="hurtip-resume-title"

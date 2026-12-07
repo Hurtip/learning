@@ -17,9 +17,17 @@ DOCS_DIR = ROOT / "docs"
 
 REPOSITORY = "https://github.com/Hurtip/Hurtip.git"
 
-REQUIRED_FILES = (
+
+# Shared learning documents.
+SHARED_DOCUMENTS = (
     "README.md",
     "WELCOME.md",
+    "using-ai.md",
+)
+
+
+# Introduction to programming learning path.
+INTRODUCTION_DOCUMENTS = (
     "00-before-starting.md",
     "01-getting-started.md",
     "02-first-program.md",
@@ -28,8 +36,31 @@ REQUIRED_FILES = (
     "05-first-library.md",
     "06-publishing.md",
     "07-contributing.md",
-    "using-ai.md",
 )
+
+
+# Programming logic learning path.
+LOGIC_DOCUMENTS = (
+    "logic/README.md",
+    "logic/01-problem-solving.md",
+    "logic/02-algorithms.md",
+    "logic/03-input-process-output.md",
+    "logic/04-decisions.md",
+    "logic/05-logical-operators.md",
+    "logic/06-repetition.md",
+    "logic/07-decomposition.md",
+    "logic/08-logical-errors.md",
+    "logic/09-challenges.md",
+    "logic/10-from-logic-to-code.md",
+)
+
+
+REQUIRED_FILES = (
+    *SHARED_DOCUMENTS,
+    *INTRODUCTION_DOCUMENTS,
+    *LOGIC_DOCUMENTS,
+)
+
 
 ROOT_DOCUMENTS = (
     "README.md",
@@ -37,6 +68,7 @@ ROOT_DOCUMENTS = (
     "CODE_OF_CONDUCT.md",
     "GOVERNANCE.md",
 )
+
 
 HOMEPAGE = """# Hurtip Learning
 
@@ -49,26 +81,21 @@ Você não precisa ter experiência para começar.
 
 [Comece sua jornada](beginners/WELCOME.md){ .md-button .md-button--primary }
 
-[Explore a trilha de aprendizado](beginners/README.md){ .md-button }
+## Aprenda criando.
 
-## Conhecimento livre
+Desenvolva seus primeiros programas, descubra como resolver
+problemas e compartilhe suas criações.
 
-A Hurtip é uma comunidade independente,
-experimental e construída coletivamente.
+Aprenda no seu ritmo, questione e experimente.
 
-Aqui, você pode aprender no seu ritmo,
-explorar novas ideias e colaborar com projetos reais.
+## Conhecimento livre.
 
-## Explore também
-
-- [Referência da linguagem](language-reference.md)
-- [Aprendendo com inteligência artificial](beginners/using-ai.md)
-- [Conheça a comunidade](community/README.md)
-- [Repositório oficial](https://github.com/Hurtip/Hurtip)
+Uma experiência gratuita, independente e construída
+coletivamente.
 
 ---
 
-**Explore. Questione. Experimente. Construa. Compartilhe.**
+O conhecimento é livre. O caminho é seu. A construção é coletiva.
 
 **A Hurtip é do povo. De pessoas, para pessoas.**
 """
@@ -81,19 +108,44 @@ def run(command):
 def validate(source):
     beginners = source / "docs" / "beginners"
 
+    missing_documents = []
+
     for filename in REQUIRED_FILES:
         if not (beginners / filename).is_file():
-            raise RuntimeError(
-                f"Required document not found: {filename}"
+            missing_documents.append(
+                f"docs/beginners/{filename}"
             )
 
     for filename in ROOT_DOCUMENTS:
         if not (source / filename).is_file():
-            raise RuntimeError(
-                f"Required root document not found: {filename}"
-            )
+            missing_documents.append(filename)
+
+    if missing_documents:
+        missing = "\n".join(
+            f"  - {filename}"
+            for filename in missing_documents
+        )
+
+        raise RuntimeError(
+            f"Required documents not found:\n{missing}"
+        )
 
     print("[OK] Required documents validated")
+
+    print(
+        "[OK] Introduction to programming: "
+        f"{len(INTRODUCTION_DOCUMENTS)} chapters"
+    )
+
+    print(
+        "[OK] Programming logic: "
+        f"{len(LOGIC_DOCUMENTS) - 1} chapters"
+    )
+
+    print(
+        "[OK] Total learning chapters: "
+        f"{len(INTRODUCTION_DOCUMENTS) + len(LOGIC_DOCUMENTS) - 1}"
+    )
 
 
 def copy_documentation(source, destination):

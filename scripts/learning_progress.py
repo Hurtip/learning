@@ -7,7 +7,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 ASSETS_DIR = ROOT / "assets"
 
-CHAPTERS = (
+
+LOGIC_CHAPTERS = (
+    "01-problem-solving",
+    "02-algorithms",
+    "03-input-process-output",
+    "04-decisions",
+    "05-logical-operators",
+    "06-repetition",
+    "07-decomposition",
+    "08-logical-errors",
+    "09-challenges",
+    "10-from-logic-to-code",
+)
+
+INTRODUCTION_CHAPTERS = (
     "00-before-starting",
     "01-getting-started",
     "02-first-program",
@@ -17,6 +31,12 @@ CHAPTERS = (
     "06-publishing",
     "07-contributing",
 )
+
+CHAPTERS = (
+    *LOGIC_CHAPTERS,
+    *INTRODUCTION_CHAPTERS,
+)
+
 
 START_MARKER = "<!-- learning-progress:start -->"
 END_MARKER = "<!-- learning-progress:end -->"
@@ -56,7 +76,7 @@ def create_progress_card():
     <progress
         class="hurtip-progress-track"
         data-hurtip-progress-bar
-        aria-label="Progresso da trilha"
+        aria-label="Progresso da jornada de aprendizado"
         value="0"
         max="100">
     </progress>
@@ -181,15 +201,15 @@ def update_overview(beginners):
         encoding="utf-8",
     )
 
-    print("[OK] Learning path progress card generated")
+    print("[OK] Learning journey progress card generated")
 
 
-def update_chapter(beginners, chapter):
-    document = beginners / f"{chapter}.md"
+def update_chapter(directory, chapter):
+    document = directory / f"{chapter}.md"
 
     if not document.is_file():
         raise RuntimeError(
-            f"Learning chapter not found: {chapter}"
+            f"Learning chapter not found: {document}"
         )
 
     content = remove_generated_content(
@@ -216,17 +236,23 @@ def update_chapter(beginners, chapter):
         encoding="utf-8",
     )
 
-    print(f"[PROGRESS] {chapter}")
+    print(f"[PROGRESS] {document.name}")
 
 
 def generate_learning_progress(destination):
     destination = Path(destination)
 
     beginners = destination / "beginners"
+    logic = beginners / "logic"
 
     if not beginners.is_dir():
         raise RuntimeError(
             "Beginner documentation directory not found."
+        )
+
+    if not logic.is_dir():
+        raise RuntimeError(
+            "Programming logic directory not found."
         )
 
     print("\n[INFO] Generating learning progress controls")
@@ -235,11 +261,28 @@ def generate_learning_progress(destination):
 
     update_overview(beginners)
 
-    for chapter in CHAPTERS:
+    # Programming logic.
+    for chapter in LOGIC_CHAPTERS:
+        update_chapter(
+            logic,
+            chapter,
+        )
+
+    # Practical programming.
+    for chapter in INTRODUCTION_CHAPTERS:
         update_chapter(
             beginners,
             chapter,
         )
+
+    print(
+        f"[OK] Logic chapters: {len(LOGIC_CHAPTERS)}"
+    )
+
+    print(
+        f"[OK] Introduction chapters: "
+        f"{len(INTRODUCTION_CHAPTERS)}"
+    )
 
     print(
         f"[OK] Progress enabled for {len(CHAPTERS)} chapters"
