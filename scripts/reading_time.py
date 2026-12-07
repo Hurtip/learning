@@ -1,14 +1,17 @@
-
 import math
 import re
 from pathlib import Path
 
+from learning_progress import (
+    LOGIC_CHAPTERS,
+    INTRODUCTION_CHAPTERS,
+)
 
-# Reading speed configuration
+
+# Reading speed configuration.
 WORDS_PER_MINUTE = 180
 CODE_LINES_PER_MINUTE = 12
 
-CHAPTER_PATTERN = re.compile(r"^\d{2}-.*\.md$")
 
 CODE_BLOCK_PATTERN = re.compile(
     r"^[ \t]*(`{3,}|~{3,})[^\n]*\n"
@@ -16,11 +19,45 @@ CODE_BLOCK_PATTERN = re.compile(
     re.MULTILINE | re.DOTALL,
 )
 
+
 START_MARKER = "<!-- reading-time:start -->"
 END_MARKER = "<!-- reading-time:end -->"
 
 
 def remove_generated_content(content):
+    markers = (
+        (
+            START_MARKER,
+            END_MARKER,
+        ),
+        (
+            "<!-- learning-progress:start -->",
+            "<!-- learning-progress:end -->",
+        ),
+        (
+            "<!-- learning-resume:start -->",
+            "<!-- learning-resume:end -->",
+        ),
+    )
+
+    for start, end in markers:
+        pattern = (
+            re.escape(start)
+            + r".*?"
+            + re.escape(end)
+        )
+
+        content = re.sub(
+            pattern,
+            "",
+            content,
+            flags=re.DOTALL,
+        )
+
+    return content
+
+
+def remove_reading_time(content):
     pattern = (
         re.escape(START_MARKER)
         + r".*?"
@@ -79,10 +116,15 @@ def estimate_reading_time(content):
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"https?://\S+", "", text)
 
-    words = len(re.findall(r"\b\w+\b", text))
+    words = len(
+        re.findall(r"\b\w+\b", text)
+    )
 
     text_minutes = words / WORDS_PER_MINUTE
-    code_minutes = code_lines / CODE_LINES_PER_MINUTE
+
+    code_minutes = (
+        code_lines / CODE_LINES_PER_MINUTE
+    )
 
     total_minutes = math.ceil(
         text_minutes + code_minutes
@@ -138,7 +180,7 @@ def insert_after_title(content, block):
 
 
 def add_reading_time(content, minutes):
-    content = remove_generated_content(content)
+    content = remove_reading_time(content)
 
     duration = format_duration(minutes)
 
@@ -148,47 +190,100 @@ def add_reading_time(content, minutes):
         f"{END_MARKER}"
     )
 
-    return insert_after_title(content, block)
+    return insert_after_title(
+        content,
+        block,
+    )
 
 
-def generate_overview(overview, chapters):
-    content = overview.read_text(encoding="utf-8")
-    content = remove_generated_content(content)
+def process_document(document):
+    if not document.is_file():
+        raise RuntimeError(
+            f"Learning document not found: {document}"
+        )
 
-    total_minutes = sum(
+    content = document.read_text(
+        encoding="utf-8",
+    )
+
+    content = remove_reading_time(content)
+
+    minutes = estimate_reading_time(content)
+
+    title = get_title(
+        content,
+        document.stem,
+    )
+
+    updated = add_reading_time(
+        content,
+        minutes,
+    )
+
+    document.write_text(
+        updated,
+        encoding="utf-8",
+    )
+
+    print(
+        f"[READING] {document.name}: "
+        f"{format_duration(minutes)}"
+    )
+
+    return title, minutes
+
+
+def generate_overview(
+    overview,
+    logic_chapters,
+    introduction_chapters,
+):
+    if not overview.is_file():
+        raise RuntimeError(
+            f"Learning overview not found: {overview}"
+        )
+
+    content = overview.read_text(
+        encoding="utf-8",
+    )
+
+    content = remove_reading_time(content)
+
+    logic_minutes = sum(
         minutes
-        for _, _, minutes in chapters
+        for _, minutes in logic_chapters
+    )
+
+    introduction_minutes = sum(
+        minutes
+        for _, minutes in introduction_chapters
+    )
+
+    total_minutes = (
+        logic_minutes
+        + introduction_minutes
+    )
+
+    total_chapters = (
+        len(logic_chapters)
+        + len(introduction_chapters)
     )
 
     lines = [
         START_MARKER,
         "",
-        "## Tempo estimado da trilha",
+        "## Tempo estimado da jornada",
         "",
         f"⏱ **{format_duration(total_minutes)} de leitura**",
         "",
-        f"**{len(chapters)} etapas de aprendizado.**",
-        "",
-        "| Etapa | Tempo estimado |",
-        "| --- | ---: |",
-    ]
-
-    for title, filename, minutes in chapters:
-        title = title.replace("|", r"\|")
-
-        lines.append(
-            f"| [{title}]({filename}) "
-            f"| {format_duration(minutes)} |"
-        )
-
-    lines.extend([
+        f"**{total_chapters} etapas de aprendizado.**",
         "",
         "> O tempo apresentado é uma estimativa de leitura "
         "e análise dos exemplos. As atividades práticas "
         "podem exigir mais tempo. Aprenda no seu ritmo.",
         "",
         END_MARKER,
-    ])
+    ]
 
     updated = insert_after_title(
         content,
@@ -206,75 +301,97 @@ def generate_overview(overview, chapters):
 def generate_reading_times(docs_dir):
     beginners = Path(docs_dir) / "beginners"
 
+    logic = beginners / "logic"
+
     if not beginners.is_dir():
         raise RuntimeError(
             "Beginner documentation directory not found."
         )
 
-    chapters = []
+    if not logic.is_dir():
+        raise RuntimeError(
+            "Programming logic directory not found."
+        )
+
+    logic_chapters = []
+    introduction_chapters = []
 
     print("\n[INFO] Calculating reading times")
 
-    for document in sorted(beginners.glob("*.md")):
-        if document.name == "README.md":
-            continue
+    # Programming logic.
+    for chapter in LOGIC_CHAPTERS:
+        document = logic / f"{chapter}.md"
 
-        content = document.read_text(
-            encoding="utf-8",
-        )
+        result = process_document(document)
 
-        content = remove_generated_content(content)
+        logic_chapters.append(result)
 
-        minutes = estimate_reading_time(content)
+    # Practical programming.
+    for chapter in INTRODUCTION_CHAPTERS:
+        document = beginners / f"{chapter}.md"
 
-        title = get_title(
-            content,
-            document.stem,
-        )
+        result = process_document(document)
 
-        if CHAPTER_PATTERN.match(document.name):
-            chapters.append(
-                (title, document.name, minutes)
-            )
+        introduction_chapters.append(result)
 
-        updated = add_reading_time(
-            content,
-            minutes,
-        )
+    # Additional learning documents.
+    shared_documents = (
+        beginners / "WELCOME.md",
+        beginners / "using-ai.md",
+    )
 
-        document.write_text(
-            updated,
-            encoding="utf-8",
-        )
-
-        print(
-            f"[READING] {document.name}: "
-            f"{format_duration(minutes)}"
-        )
+    for document in shared_documents:
+        if document.is_file():
+            process_document(document)
 
     overview = beginners / "README.md"
 
-    if not overview.is_file():
-        raise RuntimeError(
-            "Learning path overview not found."
-        )
-
-    if not chapters:
-        raise RuntimeError(
-            "No learning chapters found."
-        )
-
     total_minutes = generate_overview(
         overview,
-        chapters,
+        logic_chapters,
+        introduction_chapters,
+    )
+
+    total_chapters = (
+        len(logic_chapters)
+        + len(introduction_chapters)
+    )
+
+    logic_minutes = sum(
+        minutes
+        for _, minutes in logic_chapters
+    )
+
+    introduction_minutes = sum(
+        minutes
+        for _, minutes in introduction_chapters
     )
 
     print(
-        f"[OK] Chapters: {len(chapters)}"
+        f"[OK] Logic chapters: {len(logic_chapters)}"
     )
 
     print(
-        "[OK] Total learning path duration: "
+        f"[OK] Logic reading time: "
+        f"{format_duration(logic_minutes)}"
+    )
+
+    print(
+        f"[OK] Introduction chapters: "
+        f"{len(introduction_chapters)}"
+    )
+
+    print(
+        f"[OK] Introduction reading time: "
+        f"{format_duration(introduction_minutes)}"
+    )
+
+    print(
+        f"[OK] Total chapters: {total_chapters}"
+    )
+
+    print(
+        "[OK] Total learning journey duration: "
         f"{format_duration(total_minutes)}"
     )
 

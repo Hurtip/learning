@@ -1,3 +1,23 @@
+
+/* Learning progress colors */
+
+:root {
+    --hurtip-completed-color: #16803d;
+    --hurtip-timeline-line: #d1d5db;
+    --hurtip-timeline-pending: #9ca3af;
+    --hurtip-timeline-active: #2563eb;
+}
+
+[data-md-color-scheme="slate"] {
+    --hurtip-completed-color: #4ade80;
+    --hurtip-timeline-line: #374151;
+    --hurtip-timeline-pending: #6b7280;
+    --hurtip-timeline-active: #60a5fa;
+}
+
+
+/* Learning progress card */
+
 .hurtip-progress-card {
     margin: 1.5rem 0;
     padding: 1.2rem;
@@ -25,6 +45,9 @@
     font-size: 1.4rem;
     font-weight: 700;
 }
+
+
+/* Progress bar */
 
 .hurtip-progress-track {
     display: block;
@@ -60,6 +83,9 @@
     color: var(--md-default-fg-color--light);
 }
 
+
+/* Chapter completion */
+
 .hurtip-chapter-completion {
     margin: 2rem 0;
     padding: 1rem 0;
@@ -88,9 +114,12 @@
 
 .hurtip-progress-button.hurtip-completed {
     background: transparent;
-    border-color: #22a06b;
-    color: #22a06b;
+    border-color: var(--hurtip-completed-color);
+    color: var(--hurtip-completed-color);
 }
+
+
+/* Progress reset */
 
 .hurtip-progress-reset {
     padding: 0.3rem 0;
@@ -105,46 +134,175 @@
     text-decoration: underline;
 }
 
-.hurtip-progress-button:focus-visible,
-.hurtip-progress-reset:focus-visible {
-    outline: 2px solid var(--md-accent-fg-color);
-    outline-offset: 3px;
-}
-
 .hurtip-progress-warning {
     font-size: 0.7rem;
     color: var(--md-default-fg-color--light);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .hurtip-progress-track,
-    .hurtip-progress-button {
-        transition: none;
-    }
+
+/* Learning navigation timeline */
+
+.md-nav--primary .md-nav__item.hurtip-timeline-item {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 0.9rem;
 }
 
-/* Completed chapters in the learning navigation */
 
-:root {
-    --hurtip-completed-color: #16803d;
+/* Vertical connection between chapters */
+
+.md-nav--primary .hurtip-timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--hurtip-timeline-line);
+    pointer-events: none;
 }
 
-[data-md-color-scheme="slate"] {
-    --hurtip-completed-color: #4ade80;
+
+/* Start of the timeline */
+
+.md-nav--primary .hurtip-timeline-item:not(
+    .hurtip-timeline-item + .hurtip-timeline-item
+)::before {
+    top: 0.75rem;
 }
 
-.md-nav .md-nav__link.hurtip-nav-completed,
-.md-nav .md-nav__link.hurtip-nav-completed:hover,
-.md-nav .md-nav__link.hurtip-nav-completed .md-ellipsis {
-    color: var(--hurtip-completed-color) !important;
+
+/* End of the timeline */
+
+.md-nav--primary .hurtip-timeline-item:not(
+    :has(+ .hurtip-timeline-item)
+)::before {
+    bottom: auto;
+    height: 0.75rem;
+}
+
+
+/* Chapter navigation link */
+
+.md-nav--primary .md-nav__link.hurtip-timeline-link {
+    position: relative;
+    min-height: 1.5rem;
+    margin: 0;
+    padding: 0.35rem 0;
+    line-height: 1.5;
+    font-weight: 400;
+    transition: color 0.2s ease;
+}
+
+.md-nav--primary .hurtip-timeline-link .md-ellipsis {
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+
+/* Pending chapter indicator */
+
+.md-nav--primary .hurtip-timeline-link::before {
+    content: "";
+    position: absolute;
+    left: -0.65rem;
+    top: 0.75rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    box-sizing: border-box;
+    border: 1.5px solid var(--hurtip-timeline-pending);
+    border-radius: 50%;
+    background: var(--md-default-bg-color);
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* Chapter hover */
+
+.md-nav--primary .hurtip-timeline-link:hover {
+    color: var(--hurtip-timeline-active);
+}
+
+
+/* Current chapter */
+
+.md-nav--primary .hurtip-timeline-link.hurtip-timeline-current,
+.md-nav--primary .hurtip-timeline-link.hurtip-timeline-current .md-ellipsis {
+    color: var(--hurtip-timeline-active);
+    font-weight: 600;
+}
+
+.md-nav--primary .hurtip-timeline-link.hurtip-timeline-current::before {
+    border-color: var(--hurtip-timeline-active);
+    background: var(--hurtip-timeline-active);
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb,
+        var(--hurtip-timeline-active) 18%,
+        transparent
+    );
+}
+
+
+/* Completed chapter */
+
+.md-nav--primary .hurtip-timeline-link.hurtip-nav-completed,
+.md-nav--primary .hurtip-timeline-link.hurtip-nav-completed .md-ellipsis {
+    color: var(--hurtip-completed-color);
     font-weight: 500;
 }
 
-.md-nav .md-nav__link.hurtip-nav-completed::after {
-    content: "\2713";
-    display: inline-block;
-    margin-left: 0.4rem;
-    color: var(--hurtip-completed-color);
+.md-nav--primary .hurtip-timeline-link.hurtip-nav-completed::before {
+    border-color: var(--hurtip-completed-color);
+    background: var(--hurtip-completed-color);
+}
+
+
+/* Completed chapter currently being viewed */
+
+.md-nav--primary .hurtip-timeline-link.hurtip-nav-completed.hurtip-timeline-current {
     font-weight: 600;
-    flex-shrink: 0;
+}
+
+.md-nav--primary .hurtip-timeline-link.hurtip-nav-completed.hurtip-timeline-current::before {
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb,
+        var(--hurtip-timeline-active) 25%,
+        transparent
+    );
+}
+
+
+/* Prevent duplicate completion indicators */
+
+.md-nav--primary .hurtip-timeline-link.hurtip-nav-completed::after {
+    content: none;
+}
+
+
+/* Keyboard accessibility */
+
+.hurtip-progress-button:focus-visible,
+.hurtip-progress-reset:focus-visible,
+.hurtip-timeline-link:focus-visible {
+    outline: 2px solid var(--md-accent-fg-color);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .hurtip-progress-track,
+    .hurtip-progress-track::-webkit-progress-value,
+    .hurtip-progress-button,
+    .hurtip-timeline-link,
+    .hurtip-timeline-link::before {
+        transition: none;
+    }
 }

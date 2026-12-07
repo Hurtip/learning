@@ -3,7 +3,20 @@
 
     const STORAGE_KEY = "hurtip.learning.progress.v1";
 
-    const CHAPTERS = [
+    const LOGIC_CHAPTERS = [
+        "01-problem-solving",
+        "02-algorithms",
+        "03-input-process-output",
+        "04-decisions",
+        "05-logical-operators",
+        "06-repetition",
+        "07-decomposition",
+        "08-logical-errors",
+        "09-challenges",
+        "10-from-logic-to-code"
+    ];
+
+    const INTRODUCTION_CHAPTERS = [
         "00-before-starting",
         "01-getting-started",
         "02-first-program",
@@ -12,6 +25,13 @@
         "05-first-library",
         "06-publishing",
         "07-contributing"
+    ];
+
+    // Complete learning journey.
+    // Logic comes before practical programming.
+    const CHAPTERS = [
+        ...LOGIC_CHAPTERS,
+        ...INTRODUCTION_CHAPTERS
     ];
 
     let completed = new Set();
@@ -28,8 +48,9 @@
                     ? saved.filter(id => CHAPTERS.includes(id))
                     : []
             );
+
+            storageAvailable = true;
         } catch {
-            completed = new Set();
             storageAvailable = false;
         }
     }
@@ -70,7 +91,7 @@
 
     function resetProgress() {
         if (!window.confirm(
-            "Deseja reiniciar seu progresso de aprendizado?"
+            "Deseja reiniciar o progresso de toda a sua jornada de aprendizado?"
         )) {
             return;
         }
@@ -81,12 +102,52 @@
         updateInterface();
     }
 
+    function normalizePath(pathname) {
+        return pathname
+            .replace(/\\/g, "/")
+            .replace(/\/index\.html$/, "")
+            .replace(/\/$/, "")
+            .replace(/\.html$/, "");
+    }
+
+    function identifyChapter(pathname) {
+        const normalized = normalizePath(pathname);
+
+        const logic = LOGIC_CHAPTERS.find(id =>
+            normalized.endsWith(`/beginners/logic/${id}`)
+        );
+
+        if (logic) {
+            return {
+                id: logic,
+                track: "logic"
+            };
+        }
+
+        const introduction = INTRODUCTION_CHAPTERS.find(id =>
+            normalized.endsWith(`/beginners/${id}`)
+        );
+
+        if (introduction) {
+            return {
+                id: introduction,
+                track: "introduction"
+            };
+        }
+
+        return null;
+    }
 
     function updateNavigation() {
+        const currentPath = normalizePath(
+            window.location.pathname
+        );
+
         document.querySelectorAll(
-            ".md-nav a[href]"
+            ".md-nav--primary .md-nav__item > a.md-nav__link[href]"
         ).forEach(link => {
             let chapter;
+            let pathname;
 
             try {
                 const url = new URL(
@@ -98,15 +159,12 @@
                     return;
                 }
 
-                const pathname = url.pathname
-                    .replace(/\\/g, "/")
-                    .replace(/\/index\.html$/, "")
-                    .replace(/\/$/, "")
-                    .replace(/\.html$/, "");
+                if (url.hash) {
+                    return;
+                }
 
-                chapter = CHAPTERS.find(id =>
-                    pathname.endsWith(`/beginners/${id}`)
-                );
+                pathname = normalizePath(url.pathname);
+                chapter = identifyChapter(pathname);
             } catch {
                 return;
             }
@@ -115,23 +173,77 @@
                 return;
             }
 
-            const isCompleted = completed.has(chapter);
+            const item = link.closest(".md-nav__item");
 
+            if (!item) {
+                return;
+            }
+
+            const isCompleted = completed.has(chapter.id);
+            const isCurrent = pathname === currentPath;
+
+            // Timeline identification.
+            link.classList.add(
+                "hurtip-timeline-link"
+            );
+
+            item.classList.add(
+                "hurtip-timeline-item"
+            );
+
+            // Learning stage identification.
+            link.dataset.hurtipTrack = chapter.track;
+            item.dataset.hurtipTrack = chapter.track;
+
+            link.dataset.hurtipChapterId = chapter.id;
+            item.dataset.hurtipChapterId = chapter.id;
+
+            // Completion state.
             link.classList.toggle(
                 "hurtip-nav-completed",
                 isCompleted
             );
 
+            item.classList.toggle(
+                "hurtip-timeline-completed",
+                isCompleted
+            );
+
+            // Current chapter state.
+            link.classList.toggle(
+                "hurtip-timeline-current",
+                isCurrent
+            );
+
+            item.classList.toggle(
+                "hurtip-timeline-current",
+                isCurrent
+            );
+
+            if (isCurrent) {
+                link.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+            } else if (
+                link.getAttribute("aria-current") === "page"
+            ) {
+                link.removeAttribute("aria-current");
+            }
+
             if (isCompleted) {
                 link.dataset.hurtipCompleted = "true";
+                item.dataset.hurtipCompleted = "true";
             } else {
                 delete link.dataset.hurtipCompleted;
+                delete item.dataset.hurtipCompleted;
             }
         });
     }
 
     function updateInterface() {
         updateNavigation();
+
         const percentage = getProgress();
 
         document.querySelectorAll(
@@ -157,6 +269,11 @@
             "[data-hurtip-chapter]"
         ).forEach(button => {
             const chapter = button.dataset.hurtipChapter;
+
+            if (!CHAPTERS.includes(chapter)) {
+                return;
+            }
+
             const isCompleted = completed.has(chapter);
 
             button.classList.toggle(
@@ -182,6 +299,10 @@
     }
 
     document.addEventListener("click", event => {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
         const chapterButton = event.target.closest(
             "[data-hurtip-chapter]"
         );
@@ -227,7 +348,10 @@
         initialize();
     }
 
-    window.addEventListener("pageshow", initialize);
+    window.addEventListener(
+        "pageshow",
+        initialize
+    );
 
     if (typeof document$ !== "undefined") {
         document$.subscribe(initialize);
