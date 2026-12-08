@@ -255,11 +255,7 @@ def insert_illustration(destination, illustration):
         )
 
     depth = len(Path(illustration["document"]).parent.parts)
-
-    if depth == 0:
-        image = "assets/" + illustration["image"]
-    else:
-        image = "../" * max(1, depth - 1) + "assets/" + illustration["image"]
+    image = "../" * depth + "assets/" + illustration["image"]
     alt = escape(illustration["alt"], quote=True)
 
     block = f'''

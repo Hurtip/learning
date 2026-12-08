@@ -56,6 +56,9 @@ jobs:
       - name: Build Hurtip Learning
         run: zensical build
 
+      - name: Validate educational illustration paths
+        run: python scripts/validate_illustrations.py
+
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
