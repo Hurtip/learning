@@ -1,0 +1,242 @@
+/* Hurtip community sidebar */
+
+.hurtip-community-sidebar {
+    margin: 1.2rem .6rem .6rem;
+    padding-top: .8rem;
+    border-top: 1px solid
+        var(--md-default-fg-color--lightest);
+}
+
+.hurtip-community-trigger {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    width: 100%;
+    padding: .6rem .4rem;
+    border-radius: .4rem;
+    text-align: left;
+    color: var(--md-default-fg-color);
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.hurtip-community-trigger:hover {
+    background: var(--md-default-fg-color--lightest);
+}
+
+.hurtip-community-trigger > svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex-shrink: 0;
+}
+
+.hurtip-community-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: .15rem;
+}
+
+.hurtip-community-text strong {
+    font-size: .65rem;
+    font-weight: 500;
+}
+
+.hurtip-community-trigger strong {
+    color: var(--md-accent-fg-color);
+}
+
+.hurtip-community-text small {
+    font-size: .55rem;
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-community-arrow {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-community-arrow svg {
+    width: .75rem;
+    height: .75rem;
+}
+
+/* Community modal */
+
+.hurtip-community-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(25rem, calc(100vw - 2rem));
+    max-height: 85vh;
+    padding: 1.2rem;
+    overflow-y: auto;
+    background: var(--md-default-bg-color);
+    color: var(--md-default-fg-color);
+    border: 1px solid
+        var(--md-default-fg-color--lightest);
+    border-radius: .7rem;
+    box-shadow: 0 20px 60px #0006;
+}
+
+.hurtip-community-modal::backdrop {
+    background: #0009;
+    backdrop-filter: blur(4px);
+}
+
+.hurtip-community-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+}
+
+.hurtip-community-heading {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.hurtip-community-heading svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex-shrink: 0;
+}
+
+.hurtip-community-heading h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.hurtip-community-close {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-community-close svg {
+    width: .9rem;
+    height: .9rem;
+}
+
+.hurtip-community-close:hover {
+    background: var(--md-default-fg-color--lightest);
+}
+
+.hurtip-community-intro {
+    margin: .8rem 0 1rem;
+    font-size: .68rem;
+    line-height: 1.7;
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-community-options {
+    display: grid;
+    gap: .45rem;
+}
+
+.hurtip-community-option {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .65rem;
+    border: 1px solid
+        var(--md-default-fg-color--lightest);
+    border-radius: .4rem;
+    color: var(--md-default-fg-color);
+    text-decoration: none;
+    transition:
+        background .2s ease,
+        border-color .2s ease;
+}
+
+.hurtip-community-option:hover {
+    background: var(--md-default-fg-color--lightest);
+    border-color: var(--md-accent-fg-color);
+}
+
+.hurtip-community-option strong {
+    font-size: .72rem;
+}
+
+.hurtip-community-option small {
+    font-size: .6rem;
+}
+
+.hurtip-community-icon {
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-shrink: 0;
+    border-radius: .4rem;
+}
+
+.hurtip-community-icon svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.hurtip-community-icon[data-color="blue"] {
+    color: #38bdf8;
+    background: #38bdf81a;
+}
+
+.hurtip-community-icon[data-color="purple"] {
+    color: #a78bfa;
+    background: #a78bfa1a;
+}
+
+.hurtip-community-icon[data-color="orange"] {
+    color: #fb923c;
+    background: #fb923c1a;
+}
+
+.hurtip-community-icon[data-color="yellow"] {
+    color: #eab308;
+    background: #eab3081a;
+}
+
+.hurtip-community-icon[data-color="green"] {
+    color: #4ade80;
+    background: #4ade801a;
+}
+
+.hurtip-community-footer {
+    margin-top: 1rem;
+    padding-top: .8rem;
+    border-top: 1px solid
+        var(--md-default-fg-color--lightest);
+    text-align: center;
+    font-size: .6rem;
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-community-trigger:focus-visible,
+.hurtip-community-option:focus-visible,
+.hurtip-community-close:focus-visible {
+    outline: 2px solid var(--md-accent-fg-color);
+    outline-offset: 3px;
+}
+
+body:has(.hurtip-community-modal[open]) {
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .hurtip-community-modal {
+        padding: .8rem;
+    }
+
+    .hurtip-community-option {
+        padding: .5rem;
+    }
+}
