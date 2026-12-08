@@ -15,6 +15,7 @@ from learning_next_steps import generate_learning_next_steps
 from learning_welcome import generate_learning_welcome
 from learning_illustrations import generate_learning_illustrations
 from learning_logic_simulator import generate_learning_logic_simulator
+from learning_community import generate_learning_community
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -406,6 +407,9 @@ def synchronize(branch):
         # Generate educational illustrations.
         generate_learning_illustrations(staged)
         generate_learning_logic_simulator(staged)
+
+        # Generate community contribution assets.
+        generate_learning_community(staged)
 
         # Replace the generated documentation only after
         # all preparation steps have completed.
