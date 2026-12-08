@@ -61,12 +61,14 @@ extra_css:
   - assets/stylesheets/resume.css
   - assets/stylesheets/achievements.css
   - assets/stylesheets/challenges.css
+  - assets/stylesheets/learning-next-steps.css
 
 extra_javascript:
   - assets/javascripts/progress.js
   - assets/javascripts/resume.js
   - assets/javascripts/achievements.js
   - assets/javascripts/challenges.js
+  - assets/javascripts/learning-next-steps.js
 
 nav:
   - Hurtip Learning: index.md

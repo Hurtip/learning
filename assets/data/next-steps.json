@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "areas": [
+    {
+      "id": "robotics",
+      "name": "Robótica e eletrônica",
+      "icon": "cpu",
+      "description": "Explore a conexão entre programação e o mundo físico.",
+      "ideas": [
+        "Biblioteca para comunicação com dispositivos",
+        "Ferramentas para leitura de sensores",
+        "Integração com microcontroladores"
+      ]
+    },
+    {
+      "id": "games",
+      "name": "Jogos",
+      "icon": "gamepad",
+      "description": "Explore diferentes formas de criar experiências interativas.",
+      "ideas": [
+        "Jogo de aventura textual",
+        "Biblioteca de colisões",
+        "Sistema de pontuação"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Cibersegurança",
+      "icon": "shield",
+      "description": "Explore ferramentas relacionadas à segurança da informação.",
+      "ideas": [
+        "Gerador de senhas seguras",
+        "Validador de endereços IP",
+        "Verificador de integridade de arquivos"
+      ]
+    },
+    {
+      "id": "automation",
+      "name": "Automação",
+      "icon": "workflow",
+      "description": "Utilize programação para resolver problemas do cotidiano.",
+      "ideas": [
+        "Organizador de arquivos",
+        "Automatização de tarefas repetitivas",
+        "Ferramentas para terminal"
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Ciência e matemática",
+      "icon": "flask",
+      "description": "Explore cálculos, dados e problemas científicos.",
+      "ideas": [
+        "Biblioteca de estatística",
+        "Conversor de unidades",
+        "Simulações matemáticas"
+      ]
+    },
+    {
+      "id": "art",
+      "name": "Música e arte",
+      "icon": "music",
+      "description": "Explore a programação como ferramenta de expressão criativa.",
+      "ideas": [
+        "Gerador de sequências musicais",
+        "Biblioteca de cores",
+        "Experimentos com arte procedural"
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Ferramentas e aplicações",
+      "icon": "terminal",
+      "description": "Desenvolva ferramentas que possam ser úteis para outras pessoas.",
+      "ideas": [
+        "Gerenciador de tarefas",
+        "Ferramentas para desenvolvedores",
+        "Biblioteca para processamento de dados"
+      ]
+    },
+    {
+      "id": "undecided",
+      "name": "Ainda não tenho uma ideia",
+      "icon": "lightbulb",
+      "description": "Você não precisa ter uma ideia definida para começar.",
+      "ideas": [
+        "Explore as bibliotecas existentes",
+        "Conheça as propostas abertas pela comunidade",
+        "Identifique um problema do cotidiano",
+        "Experimente melhorar um projeto existente"
+      ]
+    }
+  ]
+}
