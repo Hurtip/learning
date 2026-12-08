@@ -130,7 +130,7 @@ def insert_illustration(destination, illustration):
             f"Expected one illustration anchor: {identifier}"
         )
 
-    image = "../../../assets/" + illustration["image"]
+    image = "../../assets/" + illustration["image"]
     alt = escape(illustration["alt"], quote=True)
 
     block = f'''
