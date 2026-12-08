@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 340"
+     fill="none"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">Entrada, processamento e saída</title>
+
+  <desc id="description">
+    Três valores entram em um processador,
+    que realiza a soma e apresenta o resultado
+    de 26 reais.
+  </desc>
+
+  <defs>
+    <marker id="arrow"
+            markerWidth="8"
+            markerHeight="8"
+            refX="6"
+            refY="4"
+            orient="auto">
+      <path d="M0 0L8 4L0 8"
+            fill="none"
+            stroke="#4ade80"
+            stroke-width="1.5"/>
+    </marker>
+
+    <radialGradient id="glow">
+      <stop offset="0"
+            stop-color="#a78bfa"
+            stop-opacity=".12"/>
+      <stop offset="1"
+            stop-color="#a78bfa"
+            stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g font-family="Arial, sans-serif"
+     text-anchor="middle">
+
+    <!-- Decorative processor glow -->
+
+    <circle cx="400" cy="155" r="150"
+            fill="url(#glow)"/>
+
+    <!-- Input -->
+
+    <g stroke="#38bdf8"
+       stroke-opacity=".6"
+       fill="#38bdf8"
+       fill-opacity=".06">
+
+      <rect x="30" y="55"
+            width="140" height="48" rx="9"/>
+
+      <rect x="30" y="130"
+            width="140" height="48" rx="9"/>
+
+      <rect x="30" y="205"
+            width="140" height="48" rx="9"/>
+    </g>
+
+    <g fill="#38bdf8"
+       font-family="monospace"
+       font-size="19">
+
+      <text x="100" y="85">R$ 8,00</text>
+      <text x="100" y="160">R$ 6,00</text>
+      <text x="100" y="235">R$ 12,00</text>
+    </g>
+
+    <!-- Input connections -->
+
+    <g stroke="#38bdf8"
+       stroke-opacity=".65"
+       stroke-width="1.8"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+
+      <path d="M170 79H220V154H285"/>
+      <path d="M170 154H285"/>
+      <path d="M170 229H220V154"/>
+
+      <circle cx="220" cy="154" r="4"
+              fill="#38bdf8"/>
+    </g>
+
+    <!-- Processor -->
+
+    <rect x="285" y="55"
+          width="230" height="198" rx="20"
+          stroke="#a78bfa"
+          stroke-width="1.8"
+          fill="#a78bfa"
+          fill-opacity=".05"/>
+
+    <!-- Processor pins -->
+
+    <g stroke="#a78bfa"
+       stroke-width="2"
+       stroke-opacity=".75"
+       stroke-linecap="round">
+
+      <path d="
+        M310 55V39 M340 55V39
+        M370 55V39 M400 55V39
+        M430 55V39 M460 55V39
+        M490 55V39
+
+        M310 253V269 M340 253V269
+        M370 253V269 M400 253V269
+        M430 253V269 M460 253V269
+        M490 253V269
+
+        M285 100H270 M285 125H270
+        M285 183H270 M285 208H270
+
+        M515 100H530 M515 125H530
+        M515 183H530 M515 208H530
+      "/>
+    </g>
+
+    <!-- Processor core -->
+
+    <rect x="310" y="80"
+          width="180" height="148" rx="12"
+          stroke="#a78bfa"
+          stroke-opacity=".45"
+          fill="#a78bfa"
+          fill-opacity=".06"/>
+
+    <text x="400" y="134"
+          fill="#a78bfa"
+          font-size="42">&#8721;</text>
+
+    <text x="400" y="175"
+          fill="#a78bfa"
+          font-family="monospace"
+          font-size="23">8 + 6 + 12</text>
+
+    <text x="400" y="204"
+          fill="#94a3b8"
+          font-size="11"
+          letter-spacing="2">CALCULANDO</text>
+
+    <!-- Output connection -->
+
+    <path d="M515 154H607"
+          stroke="#4ade80"
+          stroke-width="2"
+          marker-end="url(#arrow)"/>
+
+    <!-- Output result -->
+
+    <rect x="620" y="103"
+          width="150" height="102" rx="12"
+          stroke="#4ade80"
+          stroke-width="1.5"
+          fill="#4ade80"
+          fill-opacity=".06"/>
+
+    <text x="695" y="132"
+          fill="#94a3b8"
+          font-size="11"
+          letter-spacing="1">RESULTADO</text>
+
+    <text x="695" y="169"
+          fill="#4ade80"
+          font-size="24"
+          font-weight="bold">R$ 26,00</text>
+
+    <!-- Stage labels -->
+
+    <g font-size="13"
+       font-weight="600"
+       letter-spacing="2">
+
+      <text x="100" y="310"
+            fill="#38bdf8">ENTRADA</text>
+
+      <text x="400" y="310"
+            fill="#a78bfa">PROCESSAMENTO</text>
+
+      <text x="695" y="310"
+            fill="#4ade80">SAÍDA</text>
+    </g>
+
+  </g>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 340 240">
+
+    <defs>
+        <radialGradient id="glow">
+            <stop offset="0%"
+                  stop-color="#d4a72c"
+                  stop-opacity=".13"/>
+            <stop offset="100%"
+                  stop-color="#d4a72c"
+                  stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+
+    <ellipse cx="170" cy="120"
+             rx="165" ry="118"
+             fill="url(#glow)"/>
+
+    <g transform="rotate(-8 170 120)">
+        <rect x="66" y="38"
+              width="208" height="157"
+              rx="10"
+              fill="#17191c"
+              stroke="#735b24"
+              stroke-width="1.5"/>
+    </g>
+
+    <rect x="63" y="30"
+          width="214" height="158"
+          rx="10"
+          fill="#15171b"
+          stroke="#d4a72c"
+          stroke-width="1.7"/>
+
+    <rect x="73" y="40"
+          width="194" height="138"
+          rx="5"
+          fill="none"
+          stroke="#d4a72c"
+          stroke-opacity=".25"/>
+
+    <path d="M73 57 V40 H90
+             M250 40 H267 V57
+             M73 161 V178 H90
+             M250 178 H267 V161"
+          fill="none"
+          stroke="#d4a72c"
+          stroke-width="2"/>
+
+    <text x="170" y="60"
+          fill="#d4a72c"
+          font-family="sans-serif"
+          font-size="8"
+          letter-spacing="2"
+          text-anchor="middle">
+        HURTIP LEARNING
+    </text>
+
+    <path d="M150 78 L137 90 L150 102
+             M190 78 L203 90 L190 102
+             M177 72 L163 108"
+          stroke="#e4b83c"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+
+    <text x="170" y="125"
+          fill="#e5e5e5"
+          font-family="sans-serif"
+          font-size="11"
+          font-weight="600"
+          letter-spacing="1.5"
+          text-anchor="middle">
+        RECONHECIMENTO
+    </text>
+
+    <path d="M119 139 H221 M137 147 H203"
+          stroke="#858585"
+          stroke-width="1.5"
+          opacity=".45"
+          stroke-linecap="round"/>
+
+    <path d="M98 166 Q107 150 112 163
+             T126 157 T143 162"
+          stroke="#b99b50"
+          stroke-width="1.5"
+          fill="none"/>
+
+    <path d="M90 170 H149"
+          stroke="#666"
+          stroke-width=".7"/>
+
+    <path d="M220 180 L213 218 L234 207 L240 185
+             M250 180 L261 218 L241 207 L235 185"
+          fill="#382b13"
+          stroke="#b68b24"
+          stroke-width="1.5"
+          stroke-linejoin="round"/>
+
+    <circle cx="237" cy="177" r="28"
+            fill="#282013"
+            stroke="#d4a72c"
+            stroke-width="2"/>
+
+    <circle cx="237" cy="177" r="22"
+            fill="none"
+            stroke="#d4a72c"
+            stroke-width=".8"/>
+
+    <path d="M226 177 L234 185 L249 169"
+          fill="none"
+          stroke="#e4b83c"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <path d="M36 70 h8 M40 66 v8
+             M295 52 h8 M299 48 v8
+             M292 151 h8 M296 147 v8
+             M38 174 h8 M42 170 v8
+             M198 12 h8 M202 8 v8
+             M97 215 h8 M101 211 v8"
+          stroke="#d4a72c"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          opacity=".7"/>
+
+</svg>

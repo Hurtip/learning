@@ -11,16 +11,69 @@
 
     const SELECTOR = "[data-hurtip-next-steps]";
 
-    const ICONS = Object.freeze({
-        cpu: "⚙",
-        gamepad: "♟",
-        shield: "⛨",
-        workflow: "↗",
-        flask: "∑",
-        music: "♫",
-        terminal: ">_",
-        lightbulb: "✧"
-    });
+    const COMPLETION_KEY =
+        "hurtip.learning.completion-seen.v1";
+
+    let completionSeen = false;
+    let receivedProgress = false;
+
+    function hasSeenCompletion() {
+        try {
+            return completionSeen ||
+                localStorage.getItem(COMPLETION_KEY) === "true";
+        } catch {
+            return completionSeen;
+        }
+    }
+
+    function markCompletionSeen() {
+        completionSeen = true;
+
+        try {
+            localStorage.setItem(COMPLETION_KEY, "true");
+        } catch {
+            // Preserve the state in memory.
+        }
+    }
+
+    function closeDialogs(section) {
+        section.querySelectorAll("dialog[open]")
+            .forEach(dialog => dialog.close());
+    }
+
+    function openDialog(section, selector) {
+        if (!hasCompletedLearning(section)) {
+            return false;
+        }
+
+        const dialog = section.querySelector(selector);
+
+        if (!dialog || typeof dialog.showModal !== "function") {
+            return false;
+        }
+
+        if (!dialog.open) {
+            closeDialogs(section);
+            dialog.showModal();
+            dialog.scrollTop = 0;
+        }
+
+        return true;
+    }
+
+    function openCompletion(section) {
+        if (openDialog(section, "[data-next-completion]")) {
+            markCompletionSeen();
+        }
+    }
+
+    function openDiscovery(section) {
+        if (openDialog(section, "[data-next-discovery]")) {
+            initializeAreas(section);
+        }
+    }
+
+
 
     let catalogPromise = null;
     let completed = new Set();
@@ -108,16 +161,21 @@
         button.type = "button";
         button.className = "hurtip-next-area";
         button.dataset.area = area.id;
-        button.setAttribute("aria-pressed", "false");
 
-        const icon = document.createElement("span");
+        const icon = document.createElement("img");
 
         icon.className = "hurtip-next-area-icon";
+        icon.alt = "";
+        icon.width = 42;
+        icon.height = 42;
         icon.setAttribute("aria-hidden", "true");
 
-        icon.textContent = Object.hasOwn(ICONS, area.icon)
-            ? ICONS[area.icon]
-            : "✧";
+        if (SCRIPT_URL && /^[a-z0-9-]+$/.test(area.id)) {
+            icon.src = new URL(
+                "../images/explore/" + area.id + ".svg",
+                SCRIPT_URL
+            ).href;
+        }
 
         const name = document.createElement("span");
 
@@ -129,61 +187,22 @@
         return button;
     }
 
-    function showIdeas(section, area) {
-        const panel = section.querySelector(
-            "[data-next-ideas]"
-        );
-
-        if (!panel) {
+    function openArea(section, area) {
+        if (!SCRIPT_URL || !hasCompletedLearning(section)) {
             return;
         }
 
-        const title = document.createElement("h3");
-
-        title.textContent = area.name;
-
-        const description = document.createElement("p");
-
-        description.textContent = area.description;
-
-        const list = document.createElement("ul");
-
-        for (const idea of area.ideas) {
-            const item = document.createElement("li");
-
-            item.textContent = idea;
-
-            list.appendChild(item);
+        if (!/^[a-z0-9-]+$/.test(area.id)) {
+            return;
         }
 
-        const note = document.createElement("p");
-
-        note.className = "hurtip-next-note";
-
-        note.textContent =
-            "Algumas ideias podem exigir recursos que ainda " +
-            "não estão disponíveis na Hurtip.";
-
-        panel.replaceChildren(
-            title,
-            description,
-            list,
-            note
+        const destination = new URL(
+            "../../explore/" + area.id + "/",
+            SCRIPT_URL
         );
 
-        panel.hidden = false;
-
-        section.querySelectorAll(
-            "[data-area]"
-        ).forEach(button => {
-            const selected =
-                button.dataset.area === area.id;
-
-            button.setAttribute(
-                "aria-pressed",
-                String(selected)
-            );
-        });
+        closeDialogs(section);
+        window.location.assign(destination.href);
     }
 
     async function initializeAreas(section) {
@@ -213,7 +232,7 @@
                 const button = createAreaButton(area);
 
                 button.addEventListener("click", () => {
-                    showIdeas(section, area);
+                    openArea(section, area);
                 });
 
                 fragment.appendChild(button);
@@ -245,23 +264,89 @@
     }
 
     function updateInterface() {
-        document.querySelectorAll(
-            SELECTOR
-        ).forEach(section => {
-            const visible = hasCompletedLearning(section);
+        let automaticOpened = false;
 
-            section.hidden = !visible;
+        document.querySelectorAll(SELECTOR)
+            .forEach(section => {
+                const visible =
+                    hasCompletedLearning(section);
 
-            if (visible) {
-                initializeAreas(section);
-            }
-        });
+                if (!visible) {
+                    closeDialogs(section);
+                    section.hidden = true;
+                    return;
+                }
+
+                section.hidden = false;
+
+                if (!automaticOpened && !hasSeenCompletion()) {
+                    openCompletion(section);
+                    automaticOpened = hasSeenCompletion();
+                }
+            });
     }
 
     function initialize() {
-        loadProgress();
+        if (!receivedProgress) {
+            loadProgress();
+        }
+
         updateInterface();
     }
+
+    document.addEventListener("click", event => {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const control = event.target.closest(
+            "[data-next-open], " +
+            "[data-next-close], " +
+            "[data-next-recognize], " +
+            "[data-next-discover], " +
+            "[data-next-back]"
+        );
+
+        if (!control) {
+            return;
+        }
+
+        const section = control.closest(SELECTOR);
+
+        if (!section) {
+            return;
+        }
+
+        if (control.hasAttribute("data-next-close")) {
+            closeDialogs(section);
+            return;
+        }
+
+        if (!hasCompletedLearning(section)) {
+            return;
+        }
+
+        if (
+            control.hasAttribute("data-next-open")
+        ) {
+            openCompletion(section);
+            return;
+        }
+
+        if (control.hasAttribute("data-next-back")) {
+            openDialog(section, "[data-next-recognition]");
+            return;
+        }
+
+        if (control.hasAttribute("data-next-recognize")) {
+            openDialog(section, "[data-next-recognition]");
+            return;
+        }
+
+        if (control.hasAttribute("data-next-discover")) {
+            openDiscovery(section);
+        }
+    });
 
     document.addEventListener(
         "hurtip:progress-updated",
@@ -270,6 +355,7 @@
                 return;
             }
 
+            receivedProgress = true;
             completed = new Set(event.detail.completed);
 
             updateInterface();
@@ -281,7 +367,11 @@
             event.key === STORAGE_KEY ||
             event.key === null
         ) {
-            initialize();
+            if (!receivedProgress) {
+                loadProgress();
+            }
+
+            updateInterface();
         }
     });
 
