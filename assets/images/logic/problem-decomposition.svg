@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 760 350"
+     fill="none"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">Dividindo problemas em partes menores</title>
+
+  <desc id="description">
+    A tarefa de arrumar um quarto é dividida
+    em quatro tarefas menores: guardar roupas,
+    organizar livros, guardar brinquedos
+    e organizar sapatos.
+  </desc>
+
+  <!-- Main problem -->
+
+  <rect x="265" y="12"
+        width="230" height="139" rx="13"
+        stroke="#a78bfa"
+        fill="#a78bfa"
+        fill-opacity=".05"/>
+
+  <!-- Bedroom -->
+
+  <g stroke="#a78bfa"
+     stroke-width="1.7"
+     stroke-linejoin="round">
+
+    <path d="M290 85V35H470V85
+             M290 85H470L482 116H278Z"/>
+
+    <!-- Bed -->
+
+    <rect x="300" y="46"
+          width="75" height="45" rx="4"/>
+
+    <rect x="305" y="51"
+          width="24" height="15" rx="3"/>
+
+    <path d="M335 46V91
+             M300 91V99
+             M375 91V99"/>
+
+    <!-- Wardrobe -->
+
+    <rect x="423" y="40"
+          width="36" height="51" rx="3"/>
+
+    <path d="M441 40V91
+             M436 65H438
+             M445 65H447"/>
+
+    <!-- Scattered objects -->
+
+    <path d="M385 96L395 89L405 96
+             L411 107L400 111V120
+             H389V111L378 107Z"
+          stroke="#60a5fa"/>
+
+    <rect x="314" y="108"
+          width="27" height="15" rx="2"
+          transform="rotate(-12 327 115)"
+          stroke="#4ade80"/>
+
+    <rect x="434" y="101"
+          width="17" height="17" rx="3"
+          transform="rotate(20 442 109)"
+          stroke="#fbbf24"/>
+
+  </g>
+
+  <text x="380" y="140"
+        fill="#c4b5fd"
+        font-family="Arial, sans-serif"
+        font-size="13"
+        text-anchor="middle">ARRUMAR O QUARTO</text>
+
+  <!-- Decomposition branches -->
+
+  <path d="M380 151V177H100V207
+           M380 177H660V207
+           M287 177V207
+           M473 177V207"
+        stroke="#64748b"
+        stroke-width="1.5"
+        stroke-linejoin="round"/>
+
+  <circle cx="380" cy="177" r="4"
+          fill="#a78bfa"/>
+
+  <!-- Task 1: Clothes -->
+
+  <rect x="17" y="207"
+        width="166" height="105" rx="11"
+        stroke="#60a5fa"
+        fill="#60a5fa"
+        fill-opacity=".05"/>
+
+  <g transform="translate(100,247)"
+     stroke="#60a5fa"
+     stroke-width="1.8"
+     stroke-linejoin="round"
+     fill="#60a5fa"
+     fill-opacity=".08">
+
+    <path d="M-12 -22L0 -15L12 -22
+             L30 -8L20 5L13 0V23
+             H-13V0L-20 5L-30 -8Z"/>
+
+  </g>
+
+  <!-- Task 2: Books -->
+
+  <rect x="204" y="207"
+        width="166" height="105" rx="11"
+        stroke="#4ade80"
+        fill="#4ade80"
+        fill-opacity=".05"/>
+
+  <g transform="translate(287,247)"
+     stroke="#4ade80"
+     stroke-width="1.8"
+     stroke-linejoin="round"
+     fill="#4ade80"
+     fill-opacity=".08">
+
+    <rect x="-27" y="-18"
+          width="15" height="40" rx="2"/>
+
+    <rect x="-8" y="-23"
+          width="15" height="45" rx="2"/>
+
+    <rect x="12" y="-15"
+          width="15" height="37" rx="2"
+          transform="rotate(-9 12 22)"/>
+
+    <path d="M-23 -8H-16
+             M-4 -13H3
+             M16 -5H23"/>
+
+  </g>
+
+  <!-- Task 3: Toys -->
+
+  <rect x="390" y="207"
+        width="166" height="105" rx="11"
+        stroke="#fbbf24"
+        fill="#fbbf24"
+        fill-opacity=".05"/>
+
+  <g transform="translate(473,247)"
+     stroke="#fbbf24"
+     stroke-width="1.8"
+     stroke-linejoin="round"
+     fill="#fbbf24"
+     fill-opacity=".08">
+
+    <rect x="-24" y="-20"
+          width="29" height="29" rx="3"/>
+
+    <rect x="1" y="-2"
+          width="25" height="25" rx="3"/>
+
+    <circle cx="-9" cy="-5" r="5"/>
+
+    <path d="M8 16L14 5L20 16Z"/>
+
+  </g>
+
+  <!-- Task 4: Shoes -->
+
+  <rect x="577" y="207"
+        width="166" height="105" rx="11"
+        stroke="#38bdf8"
+        fill="#38bdf8"
+        fill-opacity=".05"/>
+
+  <g transform="translate(655,247)"
+     stroke="#38bdf8"
+     stroke-width="1.8"
+     stroke-linejoin="round"
+     fill="#38bdf8"
+     fill-opacity=".08">
+
+    <path d="M-29 -14H-13
+             L-8 2L3 9V19H-29Z"/>
+
+    <path d="M8 -14H24
+             L29 2L40 9V19H8Z"/>
+
+    <path d="M-29 13H3M8 13H40"/>
+
+  </g>
+
+  <!-- Task labels -->
+
+  <g font-family="Arial, sans-serif"
+     font-size="12"
+     text-anchor="middle">
+
+    <text x="100" y="295"
+          fill="#60a5fa">Guardar roupas</text>
+
+    <text x="287" y="295"
+          fill="#4ade80">Organizar livros</text>
+
+    <text x="473" y="295"
+          fill="#fbbf24">Guardar brinquedos</text>
+
+    <text x="660" y="295"
+          fill="#38bdf8">Organizar sapatos</text>
+
+    <text x="380" y="339"
+          fill="#94a3b8"
+          letter-spacing="1.5">
+      UM PROBLEMA, VÁRIAS PEQUENAS TAREFAS
+    </text>
+
+  </g>
+
+</svg>

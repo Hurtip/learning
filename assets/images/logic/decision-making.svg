@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 740 340"
+     fill="none"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">Tomando decisões</title>
+
+  <desc id="description">
+    Um robô verifica se está chovendo.
+    Se estiver, leva um guarda-chuva.
+    Caso contrário, sai sem guarda-chuva.
+  </desc>
+
+  <!-- Robot -->
+
+  <g stroke="#60a5fa"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <rect x="310" y="25"
+          width="120" height="77" rx="19"
+          fill="#60a5fa"
+          fill-opacity=".06"/>
+
+    <rect x="299" y="47"
+          width="11" height="30" rx="4"/>
+
+    <rect x="430" y="47"
+          width="11" height="30" rx="4"/>
+
+    <path d="M370 25V12"/>
+
+    <circle cx="370" cy="9" r="4"
+            fill="#60a5fa"/>
+
+    <circle cx="342" cy="59" r="7"
+            fill="#60a5fa"/>
+
+    <circle cx="398" cy="59" r="7"
+            fill="#60a5fa"/>
+
+    <path d="M359 81Q370 74 381 81"/>
+    <path d="M370 102V123"/>
+
+  </g>
+
+  <!-- Condition -->
+
+  <rect x="245" y="123"
+        width="250" height="51" rx="12"
+        stroke="#a78bfa"
+        stroke-width="1.6"
+        fill="#a78bfa"
+        fill-opacity=".08"/>
+
+  <text x="370" y="154"
+        fill="#a78bfa"
+        font-family="Arial, sans-serif"
+        font-size="17"
+        text-anchor="middle">Está chovendo?</text>
+
+  <!-- Decision branches -->
+
+  <path d="M370 174V194H170V231"
+        stroke="#4ade80"
+        stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <path d="M370 194H570V231"
+        stroke="#fbbf24"
+        stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <circle cx="370" cy="194" r="4"
+          fill="#a78bfa"/>
+
+  <!-- Yes -->
+
+  <rect x="137" y="183"
+        width="66" height="25" rx="12"
+        fill="#14271e"
+        stroke="#4ade80"/>
+
+  <text x="170" y="200"
+        fill="#4ade80"
+        font-family="Arial, sans-serif"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle">SIM</text>
+
+  <!-- No -->
+
+  <rect x="537" y="183"
+        width="66" height="25" rx="12"
+        fill="#292418"
+        stroke="#fbbf24"/>
+
+  <text x="570" y="200"
+        fill="#fbbf24"
+        font-family="Arial, sans-serif"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle">NÃO</text>
+
+  <!-- Result cards -->
+
+  <rect x="50" y="231"
+        width="240" height="91" rx="12"
+        fill="#4ade80"
+        fill-opacity=".05"
+        stroke="#4ade80"
+        stroke-opacity=".65"/>
+
+  <rect x="450" y="231"
+        width="240" height="91" rx="12"
+        fill="#fbbf24"
+        fill-opacity=".05"
+        stroke="#fbbf24"
+        stroke-opacity=".65"/>
+
+  <!-- Umbrella -->
+
+  <g stroke="#4ade80"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path d="M143 264Q170 226 197 264H143"
+          fill="#4ade80"
+          fill-opacity=".10"/>
+
+    <path d="M170 264V280Q170 291 180 285"/>
+
+  </g>
+
+  <!-- Sun -->
+
+  <g stroke="#fbbf24"
+     stroke-width="2"
+     stroke-linecap="round">
+
+    <circle cx="570" cy="265" r="13"
+            fill="#fbbf24"
+            fill-opacity=".10"/>
+
+    <path d="
+      M570 240V247
+      M570 283V290
+      M545 265H552
+      M588 265H595
+      M552 247L557 252
+      M583 278L588 283
+      M552 283L557 278
+      M583 252L588 247
+    "/>
+
+  </g>
+
+  <!-- Instructions -->
+
+  <g font-family="Arial, sans-serif"
+     font-size="14"
+     text-anchor="middle">
+
+    <text x="170" y="308"
+          fill="#4ade80">Levar guarda-chuva</text>
+
+    <text x="570" y="308"
+          fill="#fbbf24">Sair sem guarda-chuva</text>
+
+  </g>
+
+</svg>

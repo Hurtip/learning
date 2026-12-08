@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 720 250"
+     fill="none"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">Construindo algo do zero</title>
+
+  <desc id="description">
+    Quatro etapas conectadas representam o processo
+    de começar, organizar, programar e criar.
+  </desc>
+
+  <style>
+    text {
+      font-family: system-ui, sans-serif;
+    }
+
+    .label {
+      fill: #94a3b8;
+      font-size: 14px;
+      font-weight: 500;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Connections -->
+  <g stroke="#64748b"
+     stroke-width="2"
+     stroke-dasharray="5 7"
+     stroke-linecap="round">
+
+    <path d="M148 125 H232"/>
+    <path d="M318 125 H402"/>
+    <path d="M488 125 H572"/>
+  </g>
+
+  <!-- Start -->
+  <g stroke="#fbbf24">
+    <circle cx="105" cy="125" r="43"
+            fill="#fbbf24" fill-opacity=".06"/>
+
+    <path d="M105 100 L127 112 V138
+             L105 150 L83 138 V112 Z
+             M83 112 L105 125 L127 112
+             M105 125 V150"
+          stroke-width="2"
+          stroke-linejoin="round"/>
+  </g>
+
+  <!-- Organize -->
+  <g stroke="#a78bfa">
+    <circle cx="275" cy="125" r="43"
+            fill="#a78bfa" fill-opacity=".06"/>
+
+    <g stroke-width="2">
+      <rect x="250" y="100"
+            width="21" height="21" rx="3"/>
+      <rect x="279" y="100"
+            width="21" height="21" rx="3"/>
+      <rect x="250" y="129"
+            width="21" height="21" rx="3"/>
+      <rect x="279" y="129"
+            width="21" height="21" rx="3"/>
+    </g>
+  </g>
+
+  <!-- Programming -->
+  <g stroke="#38bdf8">
+    <circle cx="445" cy="125" r="43"
+            fill="#38bdf8" fill-opacity=".06"/>
+
+    <path d="M423 113 L410 125 L423 137
+             M467 113 L480 125 L467 137
+             M452 105 L438 145"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </g>
+
+  <!-- Creation -->
+  <g stroke="#4ade80">
+    <circle cx="615" cy="125" r="43"
+            fill="#4ade80" fill-opacity=".06"/>
+
+    <rect x="588" y="103"
+          width="54" height="43"
+          rx="5" stroke-width="2"/>
+
+    <path d="M588 114 H642
+             M603 130 L611 138 L627 121"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </g>
+
+  <!-- Labels -->
+  <text class="label" x="105" y="191">Começar</text>
+  <text class="label" x="275" y="191">Organizar</text>
+  <text class="label" x="445" y="191">Programar</text>
+  <text class="label" x="615" y="191">Criar</text>
+
+  <!-- Heading -->
+  <text x="360" y="38"
+        text-anchor="middle"
+        fill="#94a3b8"
+        font-size="12"
+        letter-spacing="3">
+    TUDO COMEÇA COM ALGO PEQUENO
+  </text>
+
+</svg>

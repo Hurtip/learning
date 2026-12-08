@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 700 310"
+     fill="none"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">Organizando uma mochila</title>
+
+  <desc id="description">
+    Uma mochila cercada por um guarda-chuva,
+    uma garrafa de água, um caderno e uma roupa.
+    O estudante precisa decidir quais objetos levar.
+  </desc>
+
+  <!-- Connections -->
+
+  <g stroke="#64748b"
+     stroke-dasharray="5 5"
+     stroke-width="1.5"
+     stroke-linecap="round">
+
+    <path d="M193 91H230L280 130"/>
+    <path d="M193 218H230L280 190"/>
+    <path d="M507 91H470L420 130"/>
+    <path d="M507 218H470L420 190"/>
+
+  </g>
+
+  <!-- Backpack -->
+
+  <g stroke="#60a5fa"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <rect x="280" y="77"
+          width="140" height="178" rx="30"
+          fill="#60a5fa"
+          fill-opacity=".08"/>
+
+    <path d="M328 77V59Q350 36 372 59V77"/>
+
+    <rect x="301" y="167"
+          width="98" height="66" rx="14"/>
+
+    <path d="M301 183H399"/>
+    <path d="M310 98H390M350 98V109"/>
+
+    <path d="M280 121Q253 121 258 206L280 215"/>
+    <path d="M420 121Q447 121 442 206L420 215"/>
+
+  </g>
+
+  <!-- Umbrella -->
+
+  <g stroke="#a78bfa"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <rect x="68" y="44"
+          width="125" height="94" rx="12"
+          fill="#a78bfa"
+          fill-opacity=".07"/>
+
+    <path d="M109 85Q130 54 152 85H109"
+          fill="#a78bfa"
+          fill-opacity=".12"/>
+
+    <path d="M130 85V108Q130 117 139 113"/>
+
+  </g>
+
+  <!-- Water bottle -->
+
+  <g stroke="#a78bfa"
+     stroke-width="2"
+     stroke-linejoin="round">
+
+    <rect x="68" y="171"
+          width="125" height="94" rx="12"
+          fill="#a78bfa"
+          fill-opacity=".07"/>
+
+    <rect x="116" y="184"
+          width="27" height="49" rx="8"/>
+
+    <rect x="122" y="178"
+          width="15" height="8" rx="2"/>
+
+    <path d="M116 211H143"/>
+
+    <path d="M119 213H140V225Q140 230 135 230
+             H124Q119 230 119 225Z"
+          fill="#a78bfa"
+          fill-opacity=".15"
+          stroke="none"/>
+
+  </g>
+
+  <!-- Notebook -->
+
+  <g stroke="#4ade80"
+     stroke-width="2"
+     stroke-linejoin="round"
+     stroke-linecap="round">
+
+    <rect x="507" y="44"
+          width="125" height="94" rx="12"
+          fill="#4ade80"
+          fill-opacity=".07"/>
+
+    <rect x="551" y="58"
+          width="37" height="48" rx="3"/>
+
+    <path d="M559 58V106"/>
+    <path d="M565 70H581M565 79H581"/>
+
+  </g>
+
+  <!-- Clothing -->
+
+  <g stroke="#4ade80"
+     stroke-width="2"
+     stroke-linejoin="round">
+
+    <rect x="507" y="171"
+          width="125" height="94" rx="12"
+          fill="#4ade80"
+          fill-opacity=".07"/>
+
+    <path d="M550 190L560 183L570 190
+             L580 183L590 190L600 206
+             L586 213V236H554V213L540 206Z"
+          fill="#4ade80"
+          fill-opacity=".08"/>
+
+  </g>
+
+  <!-- Labels -->
+
+  <g font-family="Arial, sans-serif"
+     text-anchor="middle"
+     font-size="12">
+
+    <text x="130" y="127"
+          fill="#a78bfa">GUARDA-CHUVA</text>
+
+    <text x="130" y="253"
+          fill="#a78bfa">ÁGUA</text>
+
+    <text x="569" y="127"
+          fill="#4ade80">CADERNO</text>
+
+    <text x="569" y="253"
+          fill="#4ade80">ROUPA</text>
+
+    <text x="350" y="151"
+          fill="#60a5fa"
+          font-size="28">?</text>
+
+    <text x="350" y="290"
+          fill="#94a3b8"
+          font-size="14">O que você precisa levar?</text>
+
+  </g>
+
+</svg>

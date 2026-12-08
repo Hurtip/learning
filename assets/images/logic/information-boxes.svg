@@ -1,0 +1,459 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 760 280"
+     fill="none"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">Guardando informações</title>
+
+  <desc id="description">
+    Cinco caixas identificadas por etiquetas,
+    armazenando informações sobre marca, validade,
+    disponibilidade, preço e quantidade.
+  </desc>
+
+    <g transform="translate(12,0)"
+       stroke-linejoin="round"
+       font-family="Arial, sans-serif">
+
+      <!-- Open box interior -->
+
+      <path d="M18 147L40 125H108L128 147L74 169Z"
+            stroke="#60a5fa"
+            fill="#101217"
+            stroke-width="1.5"/>
+
+      <!-- Information sheet -->
+
+      <g transform="rotate(-7 73 95)">
+
+        <rect x="36" y="30"
+              width="75" height="108" rx="5"
+              stroke="#60a5fa"
+              stroke-width="1.5"
+              fill="#181b24"/>
+
+        <path d="M48 45H98M48 54H85"
+              stroke="#60a5fa"
+              stroke-opacity=".6"
+              stroke-width="1.5"/>
+
+        <text x="73" y="78"
+              fill="#60a5fa"
+              font-size="12"
+              text-anchor="middle">Marca A</text>
+
+        <path d="M48 91H98
+                 M48 100H91
+                 M48 109H98
+                 M48 118H77"
+              stroke="#60a5fa"
+              stroke-opacity=".4"
+              stroke-width="1.5"/>
+
+      </g>
+
+      <!-- Storage direction -->
+
+      <path d="M74 142V159
+               M68 153L74 159L80 153"
+            stroke="#60a5fa"
+            stroke-width="1.8"
+            stroke-linecap="round"/>
+
+      <!-- Box structure -->
+
+      <path d="M18 147L74 169L128 147
+               V220L74 242L18 220Z"
+            stroke="#60a5fa"
+            stroke-width="1.6"
+            fill="#151922"/>
+
+      <path d="M18 147L74 169V242L18 220Z"
+            fill="#60a5fa"
+            fill-opacity=".10"
+            stroke="#60a5fa"/>
+
+      <path d="M74 169L128 147V220L74 242Z"
+            fill="#60a5fa"
+            fill-opacity=".05"
+            stroke="#60a5fa"/>
+
+      <!-- Open flaps -->
+
+      <path d="M18 147L5 165L61 187L74 169Z"
+            stroke="#60a5fa"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <path d="M74 169L88 187L141 165L128 147Z"
+            stroke="#60a5fa"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <!-- Box label -->
+
+      <text x="74" y="266"
+            text-anchor="middle"
+            fill="#60a5fa"
+            font-size="10.5"
+            font-weight="bold">MARCA</text>
+
+    </g>
+
+    <g transform="translate(161,0)"
+       stroke-linejoin="round"
+       font-family="Arial, sans-serif">
+
+      <!-- Open box interior -->
+
+      <path d="M18 147L40 125H108L128 147L74 169Z"
+            stroke="#a78bfa"
+            fill="#101217"
+            stroke-width="1.5"/>
+
+      <!-- Information sheet -->
+
+      <g transform="rotate(-7 73 95)">
+
+        <rect x="36" y="30"
+              width="75" height="108" rx="5"
+              stroke="#a78bfa"
+              stroke-width="1.5"
+              fill="#181b24"/>
+
+        <path d="M48 45H98M48 54H85"
+              stroke="#a78bfa"
+              stroke-opacity=".6"
+              stroke-width="1.5"/>
+
+        <text x="73" y="78"
+              fill="#a78bfa"
+              font-size="12"
+              text-anchor="middle">Válido</text>
+
+        <path d="M48 91H98
+                 M48 100H91
+                 M48 109H98
+                 M48 118H77"
+              stroke="#a78bfa"
+              stroke-opacity=".4"
+              stroke-width="1.5"/>
+
+      </g>
+
+      <!-- Storage direction -->
+
+      <path d="M74 142V159
+               M68 153L74 159L80 153"
+            stroke="#a78bfa"
+            stroke-width="1.8"
+            stroke-linecap="round"/>
+
+      <!-- Box structure -->
+
+      <path d="M18 147L74 169L128 147
+               V220L74 242L18 220Z"
+            stroke="#a78bfa"
+            stroke-width="1.6"
+            fill="#151922"/>
+
+      <path d="M18 147L74 169V242L18 220Z"
+            fill="#a78bfa"
+            fill-opacity=".10"
+            stroke="#a78bfa"/>
+
+      <path d="M74 169L128 147V220L74 242Z"
+            fill="#a78bfa"
+            fill-opacity=".05"
+            stroke="#a78bfa"/>
+
+      <!-- Open flaps -->
+
+      <path d="M18 147L5 165L61 187L74 169Z"
+            stroke="#a78bfa"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <path d="M74 169L88 187L141 165L128 147Z"
+            stroke="#a78bfa"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <!-- Box label -->
+
+      <text x="74" y="266"
+            text-anchor="middle"
+            fill="#a78bfa"
+            font-size="10.5"
+            font-weight="bold">VALIDADE</text>
+
+    </g>
+
+    <g transform="translate(310,0)"
+       stroke-linejoin="round"
+       font-family="Arial, sans-serif">
+
+      <!-- Open box interior -->
+
+      <path d="M18 147L40 125H108L128 147L74 169Z"
+            stroke="#4ade80"
+            fill="#101217"
+            stroke-width="1.5"/>
+
+      <!-- Information sheet -->
+
+      <g transform="rotate(-7 73 95)">
+
+        <rect x="36" y="30"
+              width="75" height="108" rx="5"
+              stroke="#4ade80"
+              stroke-width="1.5"
+              fill="#181b24"/>
+
+        <path d="M48 45H98M48 54H85"
+              stroke="#4ade80"
+              stroke-opacity=".6"
+              stroke-width="1.5"/>
+
+        <text x="73" y="78"
+              fill="#4ade80"
+              font-size="12"
+              text-anchor="middle">Sim</text>
+
+        <path d="M48 91H98
+                 M48 100H91
+                 M48 109H98
+                 M48 118H77"
+              stroke="#4ade80"
+              stroke-opacity=".4"
+              stroke-width="1.5"/>
+
+      </g>
+
+      <!-- Storage direction -->
+
+      <path d="M74 142V159
+               M68 153L74 159L80 153"
+            stroke="#4ade80"
+            stroke-width="1.8"
+            stroke-linecap="round"/>
+
+      <!-- Box structure -->
+
+      <path d="M18 147L74 169L128 147
+               V220L74 242L18 220Z"
+            stroke="#4ade80"
+            stroke-width="1.6"
+            fill="#151922"/>
+
+      <path d="M18 147L74 169V242L18 220Z"
+            fill="#4ade80"
+            fill-opacity=".10"
+            stroke="#4ade80"/>
+
+      <path d="M74 169L128 147V220L74 242Z"
+            fill="#4ade80"
+            fill-opacity=".05"
+            stroke="#4ade80"/>
+
+      <!-- Open flaps -->
+
+      <path d="M18 147L5 165L61 187L74 169Z"
+            stroke="#4ade80"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <path d="M74 169L88 187L141 165L128 147Z"
+            stroke="#4ade80"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <!-- Box label -->
+
+      <text x="74" y="266"
+            text-anchor="middle"
+            fill="#4ade80"
+            font-size="10.5"
+            font-weight="bold">DISPONIBILIDADE</text>
+
+    </g>
+
+    <g transform="translate(459,0)"
+       stroke-linejoin="round"
+       font-family="Arial, sans-serif">
+
+      <!-- Open box interior -->
+
+      <path d="M18 147L40 125H108L128 147L74 169Z"
+            stroke="#fbbf24"
+            fill="#101217"
+            stroke-width="1.5"/>
+
+      <!-- Information sheet -->
+
+      <g transform="rotate(-7 73 95)">
+
+        <rect x="36" y="30"
+              width="75" height="108" rx="5"
+              stroke="#fbbf24"
+              stroke-width="1.5"
+              fill="#181b24"/>
+
+        <path d="M48 45H98M48 54H85"
+              stroke="#fbbf24"
+              stroke-opacity=".6"
+              stroke-width="1.5"/>
+
+        <text x="73" y="78"
+              fill="#fbbf24"
+              font-size="12"
+              text-anchor="middle">R$ 8,00</text>
+
+        <path d="M48 91H98
+                 M48 100H91
+                 M48 109H98
+                 M48 118H77"
+              stroke="#fbbf24"
+              stroke-opacity=".4"
+              stroke-width="1.5"/>
+
+      </g>
+
+      <!-- Storage direction -->
+
+      <path d="M74 142V159
+               M68 153L74 159L80 153"
+            stroke="#fbbf24"
+            stroke-width="1.8"
+            stroke-linecap="round"/>
+
+      <!-- Box structure -->
+
+      <path d="M18 147L74 169L128 147
+               V220L74 242L18 220Z"
+            stroke="#fbbf24"
+            stroke-width="1.6"
+            fill="#151922"/>
+
+      <path d="M18 147L74 169V242L18 220Z"
+            fill="#fbbf24"
+            fill-opacity=".10"
+            stroke="#fbbf24"/>
+
+      <path d="M74 169L128 147V220L74 242Z"
+            fill="#fbbf24"
+            fill-opacity=".05"
+            stroke="#fbbf24"/>
+
+      <!-- Open flaps -->
+
+      <path d="M18 147L5 165L61 187L74 169Z"
+            stroke="#fbbf24"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <path d="M74 169L88 187L141 165L128 147Z"
+            stroke="#fbbf24"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <!-- Box label -->
+
+      <text x="74" y="266"
+            text-anchor="middle"
+            fill="#fbbf24"
+            font-size="10.5"
+            font-weight="bold">PREÇO</text>
+
+    </g>
+
+    <g transform="translate(608,0)"
+       stroke-linejoin="round"
+       font-family="Arial, sans-serif">
+
+      <!-- Open box interior -->
+
+      <path d="M18 147L40 125H108L128 147L74 169Z"
+            stroke="#38bdf8"
+            fill="#101217"
+            stroke-width="1.5"/>
+
+      <!-- Information sheet -->
+
+      <g transform="rotate(-7 73 95)">
+
+        <rect x="36" y="30"
+              width="75" height="108" rx="5"
+              stroke="#38bdf8"
+              stroke-width="1.5"
+              fill="#181b24"/>
+
+        <path d="M48 45H98M48 54H85"
+              stroke="#38bdf8"
+              stroke-opacity=".6"
+              stroke-width="1.5"/>
+
+        <text x="73" y="78"
+              fill="#38bdf8"
+              font-size="12"
+              text-anchor="middle">3 unidades</text>
+
+        <path d="M48 91H98
+                 M48 100H91
+                 M48 109H98
+                 M48 118H77"
+              stroke="#38bdf8"
+              stroke-opacity=".4"
+              stroke-width="1.5"/>
+
+      </g>
+
+      <!-- Storage direction -->
+
+      <path d="M74 142V159
+               M68 153L74 159L80 153"
+            stroke="#38bdf8"
+            stroke-width="1.8"
+            stroke-linecap="round"/>
+
+      <!-- Box structure -->
+
+      <path d="M18 147L74 169L128 147
+               V220L74 242L18 220Z"
+            stroke="#38bdf8"
+            stroke-width="1.6"
+            fill="#151922"/>
+
+      <path d="M18 147L74 169V242L18 220Z"
+            fill="#38bdf8"
+            fill-opacity=".10"
+            stroke="#38bdf8"/>
+
+      <path d="M74 169L128 147V220L74 242Z"
+            fill="#38bdf8"
+            fill-opacity=".05"
+            stroke="#38bdf8"/>
+
+      <!-- Open flaps -->
+
+      <path d="M18 147L5 165L61 187L74 169Z"
+            stroke="#38bdf8"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <path d="M74 169L88 187L141 165L128 147Z"
+            stroke="#38bdf8"
+            fill="#1c202a"
+            stroke-width="1.5"/>
+
+      <!-- Box label -->
+
+      <text x="74" y="266"
+            text-anchor="middle"
+            fill="#38bdf8"
+            font-size="10.5"
+            font-weight="bold">QUANTIDADE</text>
+
+    </g>
+    </svg>
