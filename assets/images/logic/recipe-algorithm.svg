@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 320"
+     fill="none"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">Uma receita como algoritmo</title>
+
+  <desc id="description">
+    Uma sequência de quatro etapas: ingredientes,
+    preparação, forno e resultado.
+  </desc>
+
+  <defs>
+    <marker id="arrow"
+            markerWidth="8"
+            markerHeight="8"
+            refX="6"
+            refY="3"
+            orient="auto">
+      <path d="M0 0L6 3L0 6"
+            stroke="#64748b"
+            stroke-width="1.4"
+            fill="none"/>
+    </marker>
+  </defs>
+
+  <!-- Connections -->
+
+  <g stroke="#64748b"
+     stroke-width="1.8"
+     stroke-dasharray="4 4"
+     marker-end="url(#arrow)">
+    <path d="M186 137H220"/>
+    <path d="M376 137H410"/>
+    <path d="M566 137H600"/>
+  </g>
+
+  <!-- Ingredients -->
+
+  <g transform="translate(30 55)"
+     stroke="#eab308"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <rect width="150" height="170" rx="16"
+          fill="#eab308" fill-opacity=".045"
+          stroke-opacity=".45"/>
+
+    <circle cx="75" cy="0" r="17"
+            fill="#eab308" fill-opacity=".15"/>
+
+    <text x="75" y="5"
+          fill="#eab308" stroke="none"
+          font-size="15" text-anchor="middle">1</text>
+
+    <path d="M30 47H54L60 61V116H24V61Z"/>
+    <path d="M30 47V36H54V47"/>
+    <path d="M24 77H60V99H24"/>
+
+    <ellipse cx="83" cy="101" rx="12" ry="17"/>
+    <ellipse cx="109" cy="105" rx="12" ry="17"/>
+
+    <path d="M88 44H116L121 76H83Z"/>
+    <path d="M94 44V36H110V44"/>
+
+    <text x="75" y="148"
+          fill="#eab308" stroke="none"
+          font-size="14"
+          text-anchor="middle">Ingredientes</text>
+  </g>
+
+  <!-- Preparation -->
+
+  <g transform="translate(220 55)"
+     stroke="#a78bfa"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <rect width="150" height="170" rx="16"
+          fill="#a78bfa" fill-opacity=".045"
+          stroke-opacity=".45"/>
+
+    <circle cx="75" cy="0" r="17"
+            fill="#a78bfa" fill-opacity=".15"/>
+
+    <text x="75" y="5"
+          fill="#a78bfa" stroke="none"
+          font-size="15" text-anchor="middle">2</text>
+
+    <path d="M29 78H121
+             Q114 119 75 119
+             Q36 119 29 78Z"/>
+
+    <path d="M35 78Q51 66 67 75
+             Q85 64 103 76"/>
+
+    <path d="M78 76L110 29"/>
+    <path d="M72 84
+             Q48 65 64 55
+             Q86 45 78 76Z"/>
+
+    <path d="M56 37L50 30M43 50L34 47"/>
+    <path d="M91 28L93 19"/>
+
+    <text x="75" y="148"
+          fill="#a78bfa" stroke="none"
+          font-size="14"
+          text-anchor="middle">Preparação</text>
+  </g>
+
+  <!-- Oven -->
+
+  <g transform="translate(410 55)"
+     stroke="#38bdf8"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <rect width="150" height="170" rx="16"
+          fill="#38bdf8" fill-opacity=".045"
+          stroke-opacity=".45"/>
+
+    <circle cx="75" cy="0" r="17"
+            fill="#38bdf8" fill-opacity=".15"/>
+
+    <text x="75" y="5"
+          fill="#38bdf8" stroke="none"
+          font-size="15" text-anchor="middle">3</text>
+
+    <rect x="29" y="31"
+          width="92" height="94" rx="8"/>
+
+    <path d="M29 55H121"/>
+
+    <circle cx="44" cy="43" r="4"/>
+    <circle cx="59" cy="43" r="4"/>
+    <circle cx="74" cy="43" r="4"/>
+
+    <rect x="39" y="65"
+          width="72" height="48" rx="4"/>
+
+    <path d="M48 104H102L96 89H54Z"/>
+
+    <path d="M60 84Q54 78 60 72
+             M75 84Q69 78 75 72
+             M90 84Q84 78 90 72"/>
+
+    <text x="75" y="148"
+          fill="#38bdf8" stroke="none"
+          font-size="14"
+          text-anchor="middle">Forno</text>
+  </g>
+
+  <!-- Result -->
+
+  <g transform="translate(600 55)"
+     stroke="#22c55e"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <rect width="150" height="170" rx="16"
+          fill="#22c55e" fill-opacity=".045"
+          stroke-opacity=".45"/>
+
+    <circle cx="75" cy="0" r="17"
+            fill="#22c55e" fill-opacity=".15"/>
+
+    <text x="75" y="5"
+          fill="#22c55e" stroke="none"
+          font-size="15" text-anchor="middle">4</text>
+
+    <ellipse cx="75" cy="117" rx="55" ry="8"/>
+
+    <path d="M33 78
+             Q75 55 117 78
+             V108
+             Q75 126 33 108Z"/>
+
+    <path d="M33 78
+             Q45 94 55 81
+             Q67 96 78 81
+             Q90 94 101 81
+             Q110 90 117 78"/>
+
+    <path d="M33 98H117"/>
+
+    <path d="M75 65V48"/>
+    <path d="M75 44
+             Q62 34 75 22
+             Q88 34 75 44Z"/>
+
+    <circle cx="119" cy="34" r="13"
+            fill="#22c55e" fill-opacity=".12"/>
+
+    <path d="M113 34L118 39L126 29"/>
+
+    <text x="75" y="148"
+          fill="#22c55e" stroke="none"
+          font-size="14"
+          text-anchor="middle">Resultado</text>
+  </g>
+
+  <!-- Sequence indicator -->
+
+  <path d="M105 248V260H675V248"
+        stroke="#64748b"
+        stroke-width="1.5"
+        stroke-dasharray="5 5"
+        stroke-opacity=".65"/>
+
+  <text x="390" y="289"
+        fill="#38bdf8"
+        font-size="13"
+        letter-spacing="2"
+        text-anchor="middle">
+    SEQUÊNCIA DE INSTRUÇÕES
+  </text>
+
+</svg>

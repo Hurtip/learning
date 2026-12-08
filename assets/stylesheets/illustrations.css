@@ -1,0 +1,30 @@
+/* Hurtip Learning educational illustrations */
+
+.md-typeset .hurtip-learning-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 1.5rem auto;
+    padding: 1rem;
+    box-sizing: border-box;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 14px;
+    background: var(--md-code-bg-color);
+}
+
+.md-typeset .hurtip-learning-illustration img {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .md-typeset .hurtip-learning-illustration {
+        margin: 1rem auto;
+        padding: 0.5rem;
+        border-radius: 10px;
+    }
+}

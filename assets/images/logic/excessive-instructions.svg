@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 440 260"
+     role="img"
+     aria-labelledby="title description">
+
+    <title id="title">Instruções excessivas</title>
+
+    <desc id="description">
+        Um robô sobrecarregado com uma lista extensa
+        de instruções para comprar um simples suco.
+    </desc>
+
+    <style>
+        text {
+            font-family: sans-serif;
+        }
+    </style>
+
+    <!-- Background -->
+
+    <circle cx="125" cy="130" r="99"
+            fill="#38bdf8"
+            fill-opacity=".025"
+            stroke="#38bdf8"
+            stroke-opacity=".15"
+            stroke-dasharray="3 6"/>
+
+    <!-- Robot -->
+
+    <g stroke="#38bdf8"
+       stroke-width="1.8"
+       stroke-linejoin="round"
+       fill="#111d28">
+
+        <rect x="76" y="70"
+              width="94" height="70" rx="18"/>
+
+        <rect x="86" y="81"
+              width="74" height="47" rx="10"
+              fill="#0d131c"/>
+
+        <path d="M123 70V51"/>
+
+        <circle cx="123" cy="47" r="5"
+                fill="#38bdf8"
+                fill-opacity=".4"/>
+
+        <rect x="65" y="92"
+              width="11" height="24" rx="4"/>
+
+        <rect x="170" y="92"
+              width="11" height="24" rx="4"/>
+
+        <rect x="96" y="147"
+              width="54" height="45" rx="12"/>
+
+        <path d="M96 157L76 145L68 120
+                 M150 157L182 170L206 151"
+              fill="none"
+              stroke-width="5"
+              stroke-linecap="round"/>
+
+        <rect x="100" y="192"
+              width="17" height="13" rx="4"/>
+
+        <rect x="129" y="192"
+              width="17" height="13" rx="4"/>
+
+    </g>
+
+    <!-- Exhausted expression -->
+
+    <g stroke="#38bdf8"
+       stroke-width="2.3"
+       stroke-linecap="round"
+       fill="none">
+
+        <path d="M97 92L111 96
+                 M135 96L149 92"/>
+
+        <path d="M98 105L105 110L112 105
+                 M134 105L141 110L148 105"/>
+
+        <path d="M116 121Q123 113 130 121"/>
+
+        <path d="M116 163L110 170L116 177
+                 M130 163L136 170L130 177"
+              stroke-width="1.6"/>
+
+        <path d="M58 74Q48 86 58 88Q66 88 58 74Z"
+              fill="#38bdf8"
+              fill-opacity=".25"/>
+
+    </g>
+
+    <!-- Reaction symbols -->
+
+    <g fill="#fbbf24">
+
+        <text x="78" y="43"
+              font-size="23"
+              transform="rotate(-14 78 43)">!</text>
+
+        <text x="167" y="45"
+              font-size="22"
+              transform="rotate(15 167 45)">?</text>
+
+    </g>
+
+    <!-- Long instruction list -->
+
+    <g transform="rotate(5 280 120)">
+
+        <path d="M206 28H354V210
+                 Q354 229 369 229H222
+                 Q206 229 206 210Z"
+              fill="#171b23"
+              stroke="#64748b"
+              stroke-width="1.2"/>
+
+        <path d="M206 28Q206 17 219 17H355
+                 Q366 17 366 28H206Z"
+              fill="#252d39"
+              stroke="#64748b"/>
+
+        <text x="280" y="46"
+              font-size="10"
+              font-weight="bold"
+              text-anchor="middle"
+              fill="#94a3b8">INSTRUÇÕES</text>
+
+        <!-- Checkboxes -->
+
+        <g fill="none"
+           stroke="#64748b"
+           stroke-width=".8">
+
+            <rect x="218" y="56"
+                  width="8" height="8" rx="1.5"
+                  stroke="#4ade80"/>
+
+            <rect x="218" y="70"
+                  width="8" height="8" rx="1.5"/>
+
+            <rect x="218" y="84"
+                  width="8" height="8" rx="1.5"/>
+
+            <rect x="218" y="98"
+                  width="8" height="8" rx="1.5"/>
+
+            <rect x="218" y="112"
+                  width="8" height="8" rx="1.5"/>
+
+            <rect x="218" y="126"
+                  width="8" height="8" rx="1.5"/>
+
+            <rect x="218" y="140"
+                  width="8" height="8" rx="1.5"/>
+
+            <rect x="218" y="154"
+                  width="8" height="8" rx="1.5"/>
+
+            <rect x="218" y="168"
+                  width="8" height="8" rx="1.5"/>
+
+            <rect x="218" y="182"
+                  width="8" height="8" rx="1.5"/>
+
+        </g>
+
+        <path d="M219 60l2 2 4 -5"
+              fill="none"
+              stroke="#4ade80"/>
+
+        <!-- Excessive instructions -->
+
+        <g font-size="8.5" fill="#cbd5e1">
+
+            <text x="232" y="63">Entrar no mercado</text>
+
+            <text x="232" y="77">Utilizar o pé direito</text>
+
+            <text x="232" y="91">Dar o primeiro passo</text>
+
+            <text x="232" y="105">Dar o segundo passo</text>
+
+            <text x="232" y="119">Olhar para a esquerda</text>
+
+            <text x="232" y="133">Olhar para a direita</text>
+
+            <text x="232" y="147">Percorrer o corredor</text>
+
+            <text x="232" y="161">Estender o braço</text>
+
+            <text x="232" y="175">Segurar o produto</text>
+
+            <text x="232" y="189">Fechar os dedos</text>
+
+        </g>
+
+        <text x="280" y="211"
+              text-anchor="middle"
+              font-size="16"
+              fill="#fbbf24">···</text>
+
+    </g>
+
+    <!-- Orange juice -->
+
+    <g transform="translate(382 152)">
+
+        <path d="M-11 -24H11V-18
+                 L17 -10V39H-17V-10L-11 -18Z"
+              fill="#f59e0b"
+              fill-opacity=".12"
+              stroke="#f59e0b"
+              stroke-width="1.5"/>
+
+        <rect x="-12" y="-29"
+              width="24" height="7" rx="2"
+              fill="#f59e0b"
+              fill-opacity=".35"
+              stroke="#f59e0b"/>
+
+        <rect x="-17" y="0"
+              width="34" height="25"
+              fill="#f59e0b"
+              fill-opacity=".1"/>
+
+        <circle cx="0" cy="10" r="8"
+                stroke="#fbbf24"
+                fill="#f59e0b"
+                fill-opacity=".35"/>
+
+        <path d="M0 2Q1 -5 7 -3"
+              stroke="#4ade80"
+              stroke-width="1.8"
+              fill="none"/>
+
+        <text x="0" y="34"
+              text-anchor="middle"
+              font-size="7"
+              fill="#fbbf24">SUCO</text>
+
+    </g>
+
+    <!-- Ground shadow -->
+
+    <ellipse cx="124" cy="212"
+             rx="52" ry="4"
+             fill="#38bdf8"
+             fill-opacity=".07"/>
+
+    <!-- Caption -->
+
+    <text x="220" y="252"
+          text-anchor="middle"
+          font-size="11"
+          fill="#94a3b8">
+        Tudo isso só para comprar um suco?
+    </text>
+
+</svg>

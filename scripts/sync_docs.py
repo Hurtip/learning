@@ -11,6 +11,9 @@ from learning_progress import generate_learning_progress
 from learning_resume import generate_learning_resume
 from learning_achievements import generate_learning_achievements
 from learning_challenges import generate_learning_challenges
+from learning_next_steps import generate_learning_next_steps
+from learning_welcome import generate_learning_welcome
+from learning_illustrations import generate_learning_illustrations
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -392,6 +395,15 @@ def synchronize(branch):
 
         # Generate interactive discovery points and assets.
         generate_learning_challenges(staged, strict=True)
+
+        # Generate the final learning experience.
+        generate_learning_next_steps(staged)
+
+        # Generate the welcome experience.
+        generate_learning_welcome(staged)
+
+        # Generate educational illustrations.
+        generate_learning_illustrations(staged)
 
         # Replace the generated documentation only after
         # all preparation steps have completed.

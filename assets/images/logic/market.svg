@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 340 200"
+     fill="none"
+     role="img"
+     aria-labelledby="title description">
+
+    <title id="title">O produto que está faltando</title>
+
+    <desc id="description">
+        Uma prateleira com o espaço do suco de laranja
+        vazio e três refrigerantes disponíveis.
+    </desc>
+
+    <style>
+        .label {
+            fill: #a1a1aa;
+        }
+
+        .warning {
+            fill: #fbbf24;
+        }
+
+        @media (prefers-color-scheme: light) {
+            .label {
+                fill: #71717a;
+            }
+
+            .warning {
+                fill: #a16207;
+            }
+        }
+    </style>
+
+    <defs>
+        <g id="soda"
+           stroke="#fb923c"
+           stroke-width="1.5">
+
+            <rect x="0" y="48"
+                  width="33" height="86" rx="7"
+                  fill="#fb923c" fill-opacity=".08"/>
+
+            <ellipse cx="16.5" cy="52"
+                     rx="13" ry="4"/>
+
+            <path d="M1 72Q16 61 32 72
+                     M1 112Q16 101 32 112"/>
+
+            <circle cx="16.5" cy="91" r="10"
+                    fill="#fb923c" fill-opacity=".15"/>
+
+            <circle cx="13" cy="88" r="2"/>
+            <circle cx="20" cy="94" r="2.5"/>
+
+        </g>
+    </defs>
+
+    <!-- Shelf -->
+
+    <rect x="30" y="15"
+          width="280" height="158" rx="12"
+          fill="#64748b" fill-opacity=".025"
+          stroke="#64748b" stroke-opacity=".45"/>
+
+    <path d="M30 141H310 M30 150H310"
+          stroke="#64748b" stroke-opacity=".6"/>
+
+    <!-- Missing product -->
+
+    <rect x="49" y="36"
+          width="91" height="99" rx="8"
+          fill="#fbbf24" fill-opacity=".025"
+          stroke="#fbbf24"
+          stroke-dasharray="4 5"
+          stroke-opacity=".7"/>
+
+    <g stroke="#64748b"
+       stroke-dasharray="4 4">
+
+        <path d="M72 66L82 48H109
+                 L120 66V124H72Z
+                 M72 66H120
+                 M82 48L90 66V124"/>
+
+    </g>
+
+    <text x="95" y="101"
+          class="warning"
+          font-family="sans-serif"
+          font-size="30"
+          text-anchor="middle">?</text>
+
+    <!-- Available products -->
+
+    <use href="#soda" x="162"/>
+    <use href="#soda" x="208"/>
+    <use href="#soda" x="254"/>
+
+    <!-- Availability label -->
+
+    <rect x="55" y="154"
+          width="80" height="14" rx="3"
+          fill="#fbbf24" fill-opacity=".1"/>
+
+    <text x="95" y="164"
+          class="warning"
+          font-family="sans-serif"
+          font-size="8"
+          text-anchor="middle">
+        INDISPONÍVEL
+    </text>
+
+    <!-- Product labels -->
+
+    <g class="label"
+       font-family="sans-serif"
+       font-size="9"
+       text-anchor="middle">
+
+        <text x="95" y="190">
+            Suco de laranja
+        </text>
+
+        <text x="224" y="190">
+            Refrigerantes de laranja
+        </text>
+
+    </g>
+
+</svg>

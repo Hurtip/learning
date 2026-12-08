@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 340 220"
+     fill="none">
+
+    <title>Curiosidade, lógica, conhecimento e programação</title>
+
+    <defs>
+        <radialGradient id="glow">
+            <stop offset="0%" stop-color="#2196ed"
+                  stop-opacity=".13"/>
+            <stop offset="100%" stop-color="#2196ed"
+                  stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+
+    <circle cx="170" cy="110" r="108"
+            fill="url(#glow)"/>
+
+    <circle cx="170" cy="110" r="83"
+            stroke="#2196ed"
+            stroke-opacity=".25"
+            stroke-dasharray="3 7"/>
+
+    <!-- Connections -->
+
+    <g stroke="#64748b"
+       stroke-width="1.4"
+       stroke-dasharray="4 5">
+
+        <path d="M112 85L72 55"/>
+        <path d="M228 85L268 55"/>
+        <path d="M112 135L72 170"/>
+        <path d="M228 135L268 170"/>
+
+    </g>
+
+    <!-- Programming -->
+
+    <g>
+        <rect x="110" y="66"
+              width="120" height="88" rx="15"
+              fill="#38bdf8" fill-opacity=".07"
+              stroke="#38bdf8" stroke-width="1.5"/>
+
+        <path d="M110 87H230"
+              stroke="#38bdf8" stroke-opacity=".4"/>
+
+        <g fill="#38bdf8" opacity=".65">
+            <circle cx="122" cy="77" r="2.3"/>
+            <circle cx="132" cy="77" r="2.3"/>
+            <circle cx="142" cy="77" r="2.3"/>
+        </g>
+
+        <g stroke="#38bdf8"
+           stroke-width="3"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <path d="M150 102L137 116L150 130"/>
+            <path d="M190 102L203 116L190 130"/>
+            <path d="M178 98L162 134"/>
+
+        </g>
+    </g>
+
+    <!-- Curiosity -->
+
+    <g>
+        <rect x="35" y="24"
+              width="58" height="58" rx="13"
+              fill="#a78bfa" fill-opacity=".08"
+              stroke="#a78bfa" stroke-opacity=".7"/>
+
+        <g stroke="#a78bfa"
+           stroke-width="1.8"
+           stroke-linecap="round">
+
+            <path d="M57 63V58
+                     Q46 48 54 39
+                     Q64 29 74 39
+                     Q82 48 71 58V63Z"/>
+
+            <path d="M59 68H69 M61 72H67"/>
+
+        </g>
+    </g>
+
+    <!-- Logical thinking -->
+
+    <g>
+        <rect x="247" y="24"
+              width="58" height="58" rx="13"
+              fill="#22c55e" fill-opacity=".08"
+              stroke="#22c55e" stroke-opacity=".7"/>
+
+        <g stroke="#22c55e" stroke-width="1.7">
+
+            <rect x="269" y="35"
+                  width="14" height="14" rx="3"/>
+
+            <rect x="256" y="59"
+                  width="14" height="12" rx="3"/>
+
+            <rect x="282" y="59"
+                  width="14" height="12" rx="3"/>
+
+            <path d="M276 49V54H263V59
+                     M276 54H289V59"/>
+
+        </g>
+    </g>
+
+    <!-- Knowledge -->
+
+    <g>
+        <rect x="35" y="143"
+              width="58" height="58" rx="13"
+              fill="#d4a72c" fill-opacity=".08"
+              stroke="#d4a72c" stroke-opacity=".7"/>
+
+        <g stroke="#d4a72c"
+           stroke-width="1.8"
+           stroke-linejoin="round">
+
+            <path d="M44 157H54
+                     Q64 157 64 163
+                     Q64 157 74 157H84V182H74
+                     Q64 182 64 188
+                     Q64 182 54 182H44Z
+                     M64 163V188"/>
+
+            <path d="M49 165H57 M49 171H57
+                     M71 165H79 M71 171H79"/>
+
+        </g>
+    </g>
+
+    <!-- Artificial intelligence -->
+
+    <g>
+        <rect x="247" y="143"
+              width="58" height="58" rx="13"
+              fill="#22d3ee" fill-opacity=".08"
+              stroke="#22d3ee" stroke-opacity=".7"/>
+
+        <g stroke="#22d3ee"
+           stroke-width="1.8"
+           stroke-linecap="round">
+
+            <path d="M276 153L279 165
+                     L291 169L279 173
+                     L276 185L272 173
+                     L261 169L272 165Z"/>
+
+            <path d="M291 181V191 M286 186H296"/>
+
+        </g>
+    </g>
+
+    <!-- Decorative details -->
+
+    <g stroke="#38bdf8"
+       stroke-opacity=".7"
+       stroke-linecap="round">
+
+        <path d="M114 25H120 M117 22V28"/>
+        <path d="M215 191H221 M218 188V194"/>
+        <path d="M15 112H21 M18 109V115"/>
+        <path d="M318 112H324 M321 109V115"/>
+        <path d="M167 15H173 M170 12V18"/>
+
+    </g>
+
+</svg>
