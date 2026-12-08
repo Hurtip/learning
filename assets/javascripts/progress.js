@@ -296,6 +296,17 @@
         ).forEach(element => {
             element.hidden = storageAvailable;
         });
+
+        // Notify other learning modules about progress changes.
+        document.dispatchEvent(
+            new CustomEvent("hurtip:progress-updated", {
+                detail: {
+                    completed: [...completed],
+                    total: CHAPTERS.length,
+                    percentage: percentage
+                }
+            })
+        );
     }
 
     document.addEventListener("click", event => {

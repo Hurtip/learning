@@ -1,0 +1,191 @@
+{
+    "version": 1,
+    "challenges": [
+        {
+            "id": "logic-algorithms-01",
+            "module": "logic",
+            "chapter": "02-algorithms",
+            "question": "Você precisa preparar um café. Qual sequência faz mais sentido?",
+            "options": [
+                "Servir o café, aquecer a água e adicionar o pó.",
+                "Aquecer a água, preparar o café e servir.",
+                "Servir a água, beber e preparar o café."
+            ],
+            "correctAnswer": 1,
+            "hint": "Pense em quais ações precisam acontecer antes das outras.",
+            "explanation": "Algumas instruções dependem do resultado de instruções anteriores. Para servir o café, primeiro precisamos prepará-lo. Na programação acontece a mesma coisa: a ordem das instruções pode alterar completamente o resultado de um programa.",
+            "objective": "Compreender a importância da ordem das instruções."
+        },
+        {
+            "id": "logic-input-process-output-01",
+            "module": "logic",
+            "chapter": "03-input-process-output",
+            "question": "Uma calculadora recebe os números 5 e 3, realiza uma soma e apresenta 8. Qual é o processamento?",
+            "options": [
+                "Receber os números.",
+                "Apresentar o resultado.",
+                "Realizar a soma."
+            ],
+            "correctAnswer": 2,
+            "hint": "Identifique a ação que modifica ou utiliza os dados recebidos.",
+            "explanation": "Os números recebidos representam a entrada. A soma representa o processamento, pois utiliza esses dados para produzir um resultado. O número 8 representa a saída. Essa organização está presente em muitos programas, desde calculadoras até sistemas complexos.",
+            "objective": "Identificar como um programa recebe, processa e apresenta informações."
+        },
+        {
+            "id": "logic-decisions-01",
+            "module": "logic",
+            "chapter": "04-decisions",
+            "question": "Um sistema libera a entrada somente para pessoas com 18 anos ou mais. Uma pessoa tem exatamente 18 anos. O que deve acontecer?",
+            "options": [
+                "Liberar a entrada.",
+                "Bloquear a entrada.",
+                "Esperar mais um ano."
+            ],
+            "correctAnswer": 0,
+            "hint": "Observe se a condição inclui a idade de 18 anos.",
+            "explanation": "A condição inclui tanto pessoas com exatamente 18 anos quanto pessoas mais velhas. Na programação, uma pequena diferença entre maior e maior ou igual pode mudar o comportamento de um sistema. Por isso, precisamos interpretar cuidadosamente as condições.",
+            "objective": "Compreender decisões, comparações e limites de uma condição."
+        },
+        {
+            "id": "logic-operators-01",
+            "module": "logic",
+            "chapter": "05-logical-operators",
+            "question": "Uma pessoa pode acessar um sistema utilizando uma senha válida ou uma impressão digital válida. Qual operador representa essa regra?",
+            "options": [
+                "E (and)",
+                "OU (or)",
+                "NÃO (not)"
+            ],
+            "correctAnswer": 1,
+            "hint": "É necessário atender às duas condições ou basta que uma delas seja verdadeira?",
+            "explanation": "O operador OU permite que uma condição seja satisfeita quando pelo menos uma das alternativas é verdadeira. Na programação, operadores lógicos permitem combinar diferentes condições para controlar o comportamento de um sistema.",
+            "objective": "Compreender como combinar condições para tomar decisões."
+        },
+        {
+            "id": "logic-repetition-01",
+            "module": "logic",
+            "chapter": "06-repetition",
+            "question": "Um robô começa com zero objetos em uma caixa. A cada repetição, coloca dois objetos. Quantos objetos haverá após cinco repetições?",
+            "options": [
+                "5 objetos.",
+                "7 objetos.",
+                "10 objetos."
+            ],
+            "correctAnswer": 2,
+            "hint": "Imagine a quantidade de objetos aumentando a cada repetição.",
+            "explanation": "Cada repetição adiciona dois objetos à quantidade anterior. Depois de cinco repetições, teremos dez objetos. Na programação, podemos utilizar estruturas de repetição para executar tarefas várias vezes sem escrever a mesma instrução repetidamente.",
+            "objective": "Compreender como instruções repetidas produzem resultados acumulados."
+        },
+        {
+            "id": "logic-decomposition-01",
+            "module": "logic",
+            "chapter": "07-decomposition",
+            "question": "Você precisa criar um jogo. Qual abordagem facilita o desenvolvimento?",
+            "options": [
+                "Criar o jogo inteiro de uma única vez.",
+                "Dividir o jogo em movimento, cenário e pontuação.",
+                "Criar versões incompletas sem organizar as tarefas."
+            ],
+            "correctAnswer": 1,
+            "hint": "Pense em como tornar um problema grande mais fácil de resolver.",
+            "explanation": "Ao dividir um problema em partes menores, podemos compreender, desenvolver e testar cada parte separadamente. Isso facilita a identificação de erros e permite construir sistemas complexos a partir de soluções mais simples.",
+            "objective": "Desenvolver a capacidade de decompor problemas complexos."
+        },
+        {
+            "id": "logic-errors-01",
+            "module": "logic",
+            "chapter": "08-logical-errors",
+            "question": "Um programa deveria calcular o dobro de um número, mas apresenta o número somado a dois. Qual alteração resolve o problema?",
+            "options": [
+                "Multiplicar o número por dois.",
+                "Subtrair dois do número.",
+                "Dividir o número por dois."
+            ],
+            "correctAnswer": 0,
+            "hint": "Pense na diferença entre adicionar dois e calcular o dobro.",
+            "explanation": "Somar dois e multiplicar por dois são operações diferentes. Um programa pode funcionar sem apresentar mensagens de erro e, ainda assim, produzir resultados incorretos. Investigar a diferença entre o resultado esperado e o resultado obtido é uma parte fundamental da programação.",
+            "objective": "Reconhecer erros de lógica e investigar suas causas."
+        },
+        {
+            "id": "logic-to-code-01",
+            "module": "logic",
+            "chapter": "10-from-logic-to-code",
+            "question": "Qual será o resultado apresentado pelo código?",
+            "code": "create number = 4\n\nnumber = number * 2\n\nview(number)",
+            "language": "hurtip",
+            "options": [
+                "4",
+                "6",
+                "8"
+            ],
+            "correctAnswer": 2,
+            "hint": "Acompanhe o valor da variável após cada instrução.",
+            "explanation": "Inicialmente, a variável armazena o número 4. A segunda instrução multiplica esse valor por dois e armazena o novo resultado. A última instrução apresenta o valor atualizado. Ao acompanhar cada etapa, conseguimos prever o comportamento de um programa antes mesmo de executá-lo.",
+            "objective": "Relacionar o raciocínio lógico com a execução de código."
+        },
+        {
+            "id": "intro-first-program-01",
+            "module": "introduction",
+            "chapter": "02-first-program",
+            "question": "O que será apresentado na tela?",
+            "code": "create name = \"Hurtip\"\n\nview(name)",
+            "language": "hurtip",
+            "options": [
+                "name",
+                "Hurtip",
+                "create"
+            ],
+            "correctAnswer": 1,
+            "hint": "Observe a diferença entre o nome da variável e o valor armazenado.",
+            "explanation": "A variável name armazena o texto Hurtip. Quando utilizamos view(name), acessamos o valor armazenado, e não o nome da variável. Variáveis permitem guardar, consultar e modificar informações durante a execução de um programa.",
+            "objective": "Compreender como variáveis armazenam e disponibilizam informações."
+        },
+        {
+            "id": "intro-learning-with-ai-01",
+            "module": "introduction",
+            "chapter": "03-learning-with-ai",
+            "question": "Uma inteligência artificial gerou um código que você ainda não entende. Qual abordagem ajuda você a aprender?",
+            "options": [
+                "Copiar o código e seguir para outra tarefa.",
+                "Pedir que a IA reescreva tudo sem explicações.",
+                "Pedir explicações, testar alterações e observar os resultados."
+            ],
+            "correctAnswer": 2,
+            "hint": "Qual abordagem permite compreender o código e utilizá-lo com autonomia?",
+            "explanation": "Quando investigamos um código, realizamos pequenas alterações e observamos os resultados, desenvolvemos nossa própria compreensão. A inteligência artificial pode auxiliar nesse processo, mas compreender as decisões e os comportamentos do código permite criar soluções com maior autonomia.",
+            "objective": "Utilizar inteligência artificial como ferramenta de aprendizado, sem substituir o próprio raciocínio."
+        },
+        {
+            "id": "intro-debugging-01",
+            "module": "introduction",
+            "chapter": "04-debugging",
+            "question": "O código deveria apresentar a soma de dois números. Qual instrução precisa ser corrigida?",
+            "code": "create a = 10\ncreate b = 5\n\nview(a - b)",
+            "language": "hurtip",
+            "options": [
+                "create a = 10",
+                "create b = 5",
+                "view(a - b)"
+            ],
+            "correctAnswer": 2,
+            "hint": "Compare a operação realizada com a operação esperada.",
+            "explanation": "As variáveis armazenam corretamente os números. O problema está na operação de subtração utilizada no lugar da soma. Antes de modificar um programa inteiro, precisamos identificar exatamente onde o comportamento deixa de corresponder ao resultado esperado.",
+            "objective": "Investigar e corrigir erros sem realizar alterações desnecessárias."
+        },
+        {
+            "id": "intro-first-library-01",
+            "module": "introduction",
+            "chapter": "05-first-library",
+            "question": "Você criou uma função para calcular descontos e precisa utilizá-la em três projetos. Qual abordagem facilita a manutenção?",
+            "options": [
+                "Reescrever a função em cada projeto.",
+                "Organizar a função em uma biblioteca reutilizável.",
+                "Criar três implementações independentes da mesma função."
+            ],
+            "correctAnswer": 1,
+            "hint": "Pense em como evitar manter várias cópias da mesma solução.",
+            "explanation": "Uma biblioteca permite organizar soluções que podem ser utilizadas por diferentes programas. Isso reduz a duplicação de código e facilita a manutenção, pois uma correção pode ser feita na implementação compartilhada e disponibilizada aos projetos que a utilizam.",
+            "objective": "Compreender a reutilização de código e a organização de soluções compartilhadas."
+        }
+    ]
+}
