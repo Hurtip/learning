@@ -1,0 +1,597 @@
+/* Discovery colors */
+
+:root {
+    --hurtip-discovery-accent: #9a7500;
+    --hurtip-discovery-success: #16803d;
+    --hurtip-discovery-hint: #92600c;
+}
+
+[data-md-color-scheme="slate"] {
+    --hurtip-discovery-accent: #d4af37;
+    --hurtip-discovery-success: #4ade80;
+    --hurtip-discovery-hint: #fbbf24;
+}
+
+
+/* Discovery card */
+
+.hurtip-challenge-card {
+    margin: 1.5rem 0;
+    padding: 1rem;
+
+    box-sizing: border-box;
+
+    border: 1px solid
+        var(--md-default-fg-color--lightest);
+
+    border-radius: 0.6rem;
+
+    background: var(--md-default-bg-color);
+
+    animation: hurtip-discovery-appear 0.3s ease;
+}
+
+.hurtip-challenge-card[hidden] {
+    display: none;
+}
+
+
+/* Discovery header */
+
+.hurtip-challenge-header {
+    display: flex;
+    align-items: center;
+
+    gap: 0.5rem;
+
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.7rem;
+
+    border-bottom: 1px solid
+        var(--md-default-fg-color--lightest);
+}
+
+.hurtip-challenge-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 1.6rem;
+    height: 1.6rem;
+
+    flex-shrink: 0;
+
+    color: var(--hurtip-discovery-accent);
+
+    background: color-mix(
+        in srgb,
+        var(--hurtip-discovery-accent) 10%,
+        transparent
+    );
+
+    border-radius: 50%;
+}
+
+.hurtip-challenge-icon svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.hurtip-challenge-title {
+    flex: 1;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.hurtip-challenge-status {
+    font-size: 0.6rem;
+    font-weight: 500;
+
+    color: var(--hurtip-discovery-success);
+}
+
+.hurtip-challenge-status:empty {
+    display: none;
+}
+
+
+/* Challenge form */
+
+.hurtip-challenge-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.8rem;
+
+    margin: 0;
+}
+
+.hurtip-challenge-fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+}
+
+.hurtip-challenge-question {
+    width: 100%;
+
+    margin: 0 0 0.8rem;
+    padding: 0;
+
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.6;
+
+    color: var(--md-default-fg-color);
+}
+
+
+/* Code examples */
+
+.md-typeset .hurtip-challenge-code {
+    margin: 0 0 0.8rem;
+    padding: 0.8rem;
+
+    overflow-x: auto;
+
+    border: 1px solid
+        var(--md-default-fg-color--lightest);
+
+    border-radius: 0.4rem;
+
+    background: var(--md-code-bg-color);
+}
+
+.md-typeset .hurtip-challenge-code code {
+    padding: 0;
+
+    font-size: 0.7rem;
+    line-height: 1.6;
+
+    color: var(--md-code-fg-color);
+    background: transparent;
+
+    white-space: pre;
+}
+
+
+/* Answer options */
+
+.hurtip-challenge-options {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.4rem;
+}
+
+.hurtip-challenge-option {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 0.6rem;
+
+    min-width: 0;
+    padding: 0.65rem 0.7rem;
+
+    box-sizing: border-box;
+
+    border: 1px solid
+        var(--md-default-fg-color--lightest);
+
+    border-radius: 0.4rem;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.hurtip-challenge-option:hover {
+    background: color-mix(
+        in srgb,
+        var(--md-default-fg-color) 4%,
+        transparent
+    );
+}
+
+.hurtip-challenge-option input[type="radio"] {
+    appearance: auto;
+
+    width: 0.8rem;
+    height: 0.8rem;
+
+    margin: 0.12rem 0 0;
+
+    flex-shrink: 0;
+
+    accent-color: var(--hurtip-discovery-accent);
+
+    cursor: pointer;
+}
+
+.hurtip-challenge-option-text {
+    flex: 1;
+
+    min-width: 0;
+
+    font-size: 0.72rem;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Selected option */
+
+.hurtip-challenge-option:has(input:checked) {
+    border-color: color-mix(
+        in srgb,
+        var(--hurtip-discovery-accent) 55%,
+        transparent
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--hurtip-discovery-accent) 7%,
+        transparent
+    );
+}
+
+.hurtip-challenge-option:focus-within {
+    outline: 2px solid
+        var(--hurtip-discovery-accent);
+
+    outline-offset: 2px;
+}
+
+
+/* Correct answer */
+
+.hurtip-challenge-option.is-correct {
+    border-color: color-mix(
+        in srgb,
+        var(--hurtip-discovery-success) 40%,
+        transparent
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--hurtip-discovery-success) 8%,
+        transparent
+    );
+}
+
+.hurtip-challenge-option.is-correct
+.hurtip-challenge-option-text {
+    color: var(--hurtip-discovery-success);
+}
+
+.hurtip-challenge-option.is-correct
+input[type="radio"] {
+    accent-color: var(--hurtip-discovery-success);
+}
+
+
+/* Incorrect answer */
+
+.hurtip-challenge-option.is-incorrect {
+    border-color: color-mix(
+        in srgb,
+        var(--hurtip-discovery-hint) 40%,
+        transparent
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--hurtip-discovery-hint) 6%,
+        transparent
+    );
+}
+
+
+/* Verify button */
+
+.hurtip-challenge-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 2rem;
+
+    padding: 0.55rem 0.8rem;
+
+    box-sizing: border-box;
+
+    border: 1px solid
+        var(--hurtip-discovery-accent);
+
+    border-radius: 0.4rem;
+
+    background: color-mix(
+        in srgb,
+        var(--hurtip-discovery-accent) 10%,
+        transparent
+    );
+
+    color: var(--hurtip-discovery-accent);
+
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.hurtip-challenge-button:hover:not(:disabled) {
+    background: color-mix(
+        in srgb,
+        var(--hurtip-discovery-accent) 18%,
+        transparent
+    );
+}
+
+.hurtip-challenge-button:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+.hurtip-challenge-button:focus-visible {
+    outline: 2px solid
+        var(--hurtip-discovery-accent);
+
+    outline-offset: 3px;
+}
+
+.hurtip-challenge-button[hidden] {
+    display: none;
+}
+
+
+/* Feedback */
+
+.hurtip-challenge-feedback {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.4rem;
+
+    padding: 0.8rem;
+
+    border: 1px solid
+        var(--md-default-fg-color--lightest);
+
+    border-radius: 0.4rem;
+
+    animation: hurtip-discovery-appear 0.25s ease;
+}
+
+.hurtip-challenge-feedback[hidden] {
+    display: none;
+}
+
+.hurtip-challenge-feedback-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+
+/* Correct feedback */
+
+.hurtip-challenge-feedback.is-correct {
+    border-color: color-mix(
+        in srgb,
+        var(--hurtip-discovery-success) 25%,
+        transparent
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--hurtip-discovery-success) 4%,
+        transparent
+    );
+}
+
+.hurtip-challenge-feedback.is-correct
+.hurtip-challenge-feedback-title {
+    color: var(--hurtip-discovery-success);
+}
+
+
+/* Hint feedback */
+
+.hurtip-challenge-feedback.is-incorrect {
+    border-color: color-mix(
+        in srgb,
+        var(--hurtip-discovery-hint) 25%,
+        transparent
+    );
+
+    background: color-mix(
+        in srgb,
+        var(--hurtip-discovery-hint) 4%,
+        transparent
+    );
+}
+
+.hurtip-challenge-feedback.is-incorrect
+.hurtip-challenge-feedback-title {
+    color: var(--hurtip-discovery-hint);
+}
+
+
+/* Rational explanation */
+
+.md-typeset .hurtip-challenge-explanation-title {
+    margin: 0.5rem 0 0;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    color: var(--md-default-fg-color);
+}
+
+.md-typeset .hurtip-challenge-explanation,
+.md-typeset .hurtip-challenge-hint {
+    margin: 0;
+
+    font-size: 0.72rem;
+    line-height: 1.7;
+
+    color: var(--md-default-fg-color);
+}
+
+
+/* Learning objective */
+
+.hurtip-challenge-objective-title {
+    margin-top: 0.5rem;
+    padding-top: 0.6rem;
+
+    border-top: 1px solid
+        var(--md-default-fg-color--lightest);
+
+    font-size: 0.65rem;
+    font-weight: 600;
+
+    color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .hurtip-challenge-objective {
+    margin: 0;
+
+    font-size: 0.7rem;
+    line-height: 1.6;
+
+    color: var(--md-default-fg-color);
+}
+
+
+/* Solved challenge */
+
+.hurtip-challenge-card.is-solved {
+    border-color: color-mix(
+        in srgb,
+        var(--hurtip-discovery-success) 30%,
+        var(--md-default-fg-color--lightest)
+    );
+}
+
+.hurtip-challenge-card.is-solved
+.hurtip-challenge-icon {
+    color: var(--hurtip-discovery-success);
+
+    background: color-mix(
+        in srgb,
+        var(--hurtip-discovery-success) 10%,
+        transparent
+    );
+}
+
+.hurtip-challenge-card.is-solved
+.hurtip-challenge-option,
+.hurtip-challenge-card.is-solved
+.hurtip-challenge-option input {
+    cursor: default;
+}
+
+.hurtip-challenge-card.is-solved
+.hurtip-challenge-option:not(.is-correct) {
+    opacity: 0.6;
+}
+
+.hurtip-challenge-card.is-solved
+.hurtip-challenge-option:not(.is-correct):hover {
+    background: transparent;
+}
+
+
+/* Storage warning */
+
+.md-typeset .hurtip-challenge-storage-warning {
+    margin: 0;
+
+    font-size: 0.6rem;
+    line-height: 1.5;
+
+    color: var(--hurtip-discovery-hint);
+}
+
+.hurtip-challenge-storage-warning[hidden] {
+    display: none;
+}
+
+
+/* Discovery animation */
+
+@keyframes hurtip-discovery-appear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 480px) {
+    .hurtip-challenge-card {
+        padding: 0.8rem;
+    }
+
+    .hurtip-challenge-header {
+        gap: 0.4rem;
+    }
+
+    .hurtip-challenge-question {
+        font-size: 0.75rem;
+    }
+
+    .hurtip-challenge-option {
+        padding: 0.7rem 0.6rem;
+    }
+
+    .hurtip-challenge-option-text {
+        font-size: 0.7rem;
+    }
+
+    .hurtip-challenge-button {
+        min-height: 2.2rem;
+    }
+
+    .hurtip-challenge-feedback {
+        padding: 0.7rem;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .hurtip-challenge-card,
+    .hurtip-challenge-feedback {
+        animation: none;
+    }
+
+    .hurtip-challenge-option,
+    .hurtip-challenge-button {
+        transition: none;
+    }
+}

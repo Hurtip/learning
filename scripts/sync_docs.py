@@ -1,4 +1,3 @@
-
 import argparse
 import os
 import re
@@ -10,6 +9,8 @@ from pathlib import Path
 from reading_time import generate_reading_times
 from learning_progress import generate_learning_progress
 from learning_resume import generate_learning_resume
+from learning_achievements import generate_learning_achievements
+from learning_challenges import generate_learning_challenges
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -386,6 +387,12 @@ def synchronize(branch):
         # Generate learning resume controls.
         generate_learning_resume(staged)
 
+        # Generate learning achievement cards and assets.
+        generate_learning_achievements(staged)
+
+        # Generate interactive discovery points and assets.
+        generate_learning_challenges(staged, strict=True)
+
         # Replace the generated documentation only after
         # all preparation steps have completed.
         if DOCS_DIR.exists():
@@ -405,6 +412,22 @@ def synchronize(branch):
 
         print(
             "[OK] Reading time information generated"
+        )
+
+        print(
+            "[OK] Learning progress controls generated"
+        )
+
+        print(
+            "[OK] Learning resume controls generated"
+        )
+
+        print(
+            "[OK] Learning achievement cards generated"
+        )
+
+        print(
+            "[OK] Learning discovery points generated"
         )
 
         print(

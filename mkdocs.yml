@@ -59,10 +59,14 @@ markdown_extensions:
 extra_css:
   - assets/stylesheets/progress.css
   - assets/stylesheets/resume.css
+  - assets/stylesheets/achievements.css
+  - assets/stylesheets/challenges.css
 
 extra_javascript:
   - assets/javascripts/progress.js
   - assets/javascripts/resume.js
+  - assets/javascripts/achievements.js
+  - assets/javascripts/challenges.js
 
 nav:
   - Hurtip Learning: index.md
