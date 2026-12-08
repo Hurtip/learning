@@ -1,0 +1,395 @@
+.hurtip-logic-simulator {
+    margin: 1.8rem 0;
+    padding: 1rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 12px;
+    background: var(--md-default-bg-color);
+}
+
+.hurtip-logic-simulator *,
+.hurtip-logic-simulator *::before,
+.hurtip-logic-simulator *::after {
+    box-sizing: border-box;
+}
+
+.hurtip-logic-header {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding-bottom: .8rem;
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.hurtip-logic-header-icon {
+    color: #38bdf8;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.hurtip-logic-header-title {
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.hurtip-logic-illustration {
+    margin: .8rem 0;
+    padding: .5rem;
+    border-radius: 8px;
+    background: var(--md-code-bg-color);
+}
+
+.hurtip-logic-illustration img {
+    display: block;
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+.hurtip-logic-question {
+    margin: 1rem 0;
+    font-size: .8rem;
+}
+
+.hurtip-logic-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: .8rem;
+    align-items: start;
+}
+
+.hurtip-logic-vocabulary {
+    padding: .7rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 8px;
+}
+
+.hurtip-logic-label {
+    display: block;
+    margin-bottom: .6rem;
+    font-size: .65rem;
+    font-weight: 600;
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-logic-vocabulary-list {
+    display: grid;
+    gap: .4rem;
+}
+
+.hurtip-logic-instruction {
+    display: block;
+    padding: .45rem .6rem;
+    border-radius: 5px;
+    background: var(--md-code-bg-color);
+    font-family: var(--md-code-font-family);
+    font-size: .65rem;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+.hurtip-logic-editor {
+    min-width: 0;
+}
+
+.hurtip-logic-source {
+    display: block;
+    width: 100%;
+    min-height: 210px;
+    padding: .8rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 8px;
+    outline: none;
+    resize: vertical;
+    background: var(--md-code-bg-color);
+    color: var(--md-code-fg-color);
+    font-family: var(--md-code-font-family);
+    font-size: .7rem;
+    line-height: 1.8;
+    transition: border-color .2s;
+}
+
+.hurtip-logic-source:focus {
+    border-color: var(--md-accent-fg-color);
+}
+
+.hurtip-logic-source::placeholder {
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-logic-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .7rem;
+}
+
+.hurtip-logic-button {
+    padding: .45rem .8rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 6px;
+    font-size: .7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s, background .2s;
+}
+
+.hurtip-logic-button:hover {
+    background: var(--md-code-bg-color);
+}
+
+.hurtip-logic-run {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.hurtip-logic-run:hover {
+    background: #1d4ed8;
+}
+
+.hurtip-logic-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.hurtip-logic-button:focus-visible {
+    outline: 2px solid var(--md-accent-fg-color);
+    outline-offset: 3px;
+}
+
+.hurtip-logic-terminal {
+    margin-top: 1rem;
+    padding: .8rem;
+    min-height: 125px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    background: #0d1117;
+    color: #c9d1d9;
+}
+
+.hurtip-logic-terminal-title {
+    display: block;
+    padding-bottom: .5rem;
+    margin-bottom: .6rem;
+    border-bottom: 1px solid #30363d;
+    color: #8b949e;
+    font-family: monospace;
+    font-size: .65rem;
+}
+
+.hurtip-logic-output {
+    display: grid;
+    gap: .35rem;
+    font-family: var(--md-code-font-family);
+    font-size: .65rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.hurtip-logic-log-success {
+    color: #86efac;
+}
+
+.hurtip-logic-log-logic-error {
+    color: #fca5a5;
+}
+
+.hurtip-logic-log-instruction-error {
+    color: #fbbf24;
+}
+
+.hurtip-logic-log-incomplete {
+    color: #fbbf24;
+}
+
+.hurtip-logic-log-idle {
+    color: #8b949e;
+}
+
+.hurtip-logic-result {
+    margin-top: .8rem;
+    padding: .8rem;
+    border-left: 3px solid #22c55e;
+    border-radius: 4px;
+    background: rgba(34, 197, 94, .07);
+    font-size: .75rem;
+}
+
+.hurtip-logic-result[hidden] {
+    display: none;
+}
+
+@media screen and (max-width: 600px) {
+    .hurtip-logic-simulator {
+        padding: .7rem;
+    }
+
+    .hurtip-logic-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hurtip-logic-source {
+        min-height: 180px;
+        font-size: .8rem;
+    }
+
+    .hurtip-logic-instruction {
+        font-size: .75rem;
+    }
+}
+
+/* Conditional logic experiments */
+
+.hurtip-logic-help {
+    margin: .7rem 0 1rem;
+    padding: .7rem .8rem;
+    border-left: 2px solid #60a5fa;
+    background: var(--md-code-bg-color);
+    border-radius: 4px;
+    font-size: .7rem;
+    line-height: 1.7;
+}
+
+.hurtip-logic-log-scenario {
+    display: block;
+    margin-top: .7rem;
+    padding: .5rem 0;
+    border-bottom: 1px solid #30363d;
+    color: #93c5fd;
+    font-weight: 600;
+}
+
+.hurtip-logic-log-scenario:first-child {
+    margin-top: 0;
+}
+
+.hurtip-logic-log-notice {
+    color: #cbd5e1;
+}
+
+.hurtip-logic-reflection {
+    margin-top: .8rem;
+    padding-top: .7rem;
+    border-top: 1px solid var(--md-default-fg-color--lightest);
+    color: var(--md-default-fg-color--light);
+}
+
+.hurtip-logic-source[rows="14"] {
+    min-height: 360px;
+}
+
+@media screen and (max-width: 600px) {
+    .hurtip-logic-source[rows="14"] {
+        min-height: 280px;
+    }
+}
+
+/* Interactive instruction vocabulary */
+
+.hurtip-logic-vocabulary-hint {
+    margin: .35rem 0 .7rem;
+    color: var(--md-default-fg-color--light);
+    font-size: .65rem;
+    line-height: 1.6;
+}
+
+button.hurtip-logic-instruction {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    cursor: grab;
+    user-select: none;
+    transition:
+        border-color .15s ease,
+        background-color .15s ease,
+        opacity .15s ease;
+}
+
+button.hurtip-logic-instruction:hover {
+    border-color: #60a5fa;
+    background: var(--md-code-bg-color);
+}
+
+button.hurtip-logic-instruction:active {
+    cursor: grabbing;
+}
+
+button.hurtip-logic-instruction:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+.hurtip-logic-grip {
+    flex-shrink: 0;
+    font-size: .8rem;
+    opacity: .45;
+    letter-spacing: -.15rem;
+    padding-right: .15rem;
+}
+
+.hurtip-logic-instruction-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.hurtip-logic-add {
+    flex-shrink: 0;
+    font-size: .85rem;
+    opacity: .5;
+}
+
+.hurtip-logic-instruction:hover .hurtip-logic-add {
+    opacity: 1;
+}
+
+.hurtip-logic-dragging {
+    opacity: .45;
+}
+
+.hurtip-logic-source.hurtip-logic-drop-active {
+    outline: 2px dashed #60a5fa;
+    outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+    button.hurtip-logic-instruction {
+        min-height: 44px;
+        cursor: pointer;
+    }
+
+    .hurtip-logic-grip {
+        display: none;
+    }
+
+    .hurtip-logic-add {
+        opacity: .8;
+    }
+}
+
+/* Used instructions */
+
+button.hurtip-logic-instruction-used,
+button.hurtip-logic-instruction:disabled {
+    opacity: .4;
+    cursor: default;
+    user-select: none;
+}
+
+button.hurtip-logic-instruction:disabled:hover {
+    border-color: transparent;
+    background: var(--md-code-bg-color);
+}
+
+.hurtip-logic-instruction-used .hurtip-logic-grip {
+    visibility: hidden;
+}
+
+.hurtip-logic-instruction-used .hurtip-logic-add {
+    color: #22c55e;
+    opacity: 1;
+}

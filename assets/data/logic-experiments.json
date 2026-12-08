@@ -1,0 +1,259 @@
+{
+    "version": 1,
+    "experiments": [
+        {
+            "id": "market-01",
+            "document": "beginners/logic/01-problem-solving.md",
+            "anchor": "Imagine que sua mãe pediu para você comprar um suco de laranja de determinada\nmarca.",
+            "title": "Experimento 01 — Criando suas próprias instruções",
+            "question": "Quais instruções são necessárias para realizar essa tarefa? Organize as instruções reconhecidas em uma ordem lógica, pensando no que precisa acontecer primeiro e no que deve acontecer depois. Escreva uma instrução por linha e execute para descobrir se sua solução funciona. Não precisa acertar na primeira tentativa. Experimente!",
+            "image": "images/logic/market-note.svg",
+            "vocabulary": [
+                {
+                    "action": "buy",
+                    "label": "Comprar o suco",
+                    "aliases": [
+                        "Comprar um suco de laranja",
+                        "Comprar o suco de laranja",
+                        "Pagar o suco"
+                    ]
+                },
+                {
+                    "action": "return",
+                    "label": "Voltar para casa",
+                    "aliases": [
+                        "Retornar para casa",
+                        "Ir para casa"
+                    ]
+                },
+                {
+                    "action": "search",
+                    "label": "Procurar o suco de laranja",
+                    "aliases": [
+                        "Procurar o suco",
+                        "Encontrar o suco",
+                        "Buscar o suco de laranja"
+                    ]
+                },
+                {
+                    "action": "go",
+                    "label": "Ir ao mercado",
+                    "aliases": [
+                        "Ir até o mercado",
+                        "Ir para o mercado"
+                    ]
+                }
+            ],
+            "image_alt": "Bilhete da mãe: comprar um suco de laranja.",
+            "unique_instructions": true
+        },
+        {
+            "id": "market-02",
+            "document": "beginners/logic/01-problem-solving.md",
+            "anchor": "Também sabemos quando devemos parar de procurar.",
+            "title": "Experimento 02 — Criando seu próprio bilhete",
+            "question": "Agora que você começou a entender a lógica de programação, como escreveria seu próprio bilhete? Organize as instruções em uma ordem lógica, considerando as diferentes possibilidades.",
+            "image": "images/logic/market-empty-note.svg",
+            "mode": "conditional",
+            "vocabulary": [
+                {
+                    "action": "return",
+                    "label": "Voltar para casa"
+                },
+                {
+                    "action": "search_fruit",
+                    "label": "Procurar laranjas naturais"
+                },
+                {
+                    "action": "buy_juice",
+                    "label": "Comprar o suco"
+                },
+                {
+                    "action": "if_not_found",
+                    "label": "Se não encontrar"
+                },
+                {
+                    "action": "go_other",
+                    "label": "Ir até outro mercado"
+                },
+                {
+                    "action": "search_juice",
+                    "label": "Procurar o suco de laranja da marca Prats"
+                },
+                {
+                    "action": "buy_fruit",
+                    "label": "Comprar as laranjas"
+                },
+                {
+                    "action": "if_found",
+                    "label": "Se encontrar"
+                },
+                {
+                    "action": "go",
+                    "label": "Ir até o mercado"
+                },
+                {
+                    "action": "return_empty",
+                    "label": "Voltar para casa sem comprar"
+                }
+            ],
+            "scenarios": [
+                {
+                    "id": "juice-available",
+                    "title": "Suco disponível",
+                    "market": {
+                        "juice": true,
+                        "fruit": true
+                    },
+                    "other_market": {
+                        "juice": true,
+                        "fruit": true
+                    },
+                    "expected": "juice"
+                },
+                {
+                    "id": "fruit-available",
+                    "title": "Apenas laranjas disponíveis",
+                    "market": {
+                        "juice": false,
+                        "fruit": true
+                    },
+                    "other_market": {
+                        "juice": true,
+                        "fruit": true
+                    },
+                    "expected": "fruit"
+                },
+                {
+                    "id": "other-market",
+                    "title": "Produto disponível em outro mercado",
+                    "market": {
+                        "juice": false,
+                        "fruit": false
+                    },
+                    "other_market": {
+                        "juice": true,
+                        "fruit": false
+                    },
+                    "expected": "juice"
+                },
+                {
+                    "id": "nothing-available",
+                    "title": "Nenhum produto disponível",
+                    "market": {
+                        "juice": false,
+                        "fruit": false
+                    },
+                    "other_market": {
+                        "juice": false,
+                        "fruit": false
+                    },
+                    "expected": "nothing"
+                }
+            ],
+            "help": "Utilize 'Se encontrar' ou 'Se não encontrar' antes de uma ação. Você pode escrever a condição e a ação na mesma linha ou em linhas separadas. Cada condição considera o resultado da última procura. Voltar para casa encerra a tarefa. Suas instruções serão testadas em quatro situações diferentes.",
+            "image_alt": "Bilhete vazio acompanhado de um lápis.",
+            "editor_label": "Escreva seu bilhete",
+            "button_label": "Testar instruções",
+            "success_title": "Você conseguiu resolver as quatro situações!",
+            "success_message": "Percebeu como uma tarefa aparentemente simples pode se tornar mais complexa? Antes, precisávamos apenas organizar uma sequência de instruções. Agora, precisamos considerar diferentes possibilidades e tomar decisões. Conforme surgem novas situações, nossa solução pode se tornar mais complexa.",
+            "reflection": "E se o suco estivesse vencido? E se você não tivesse dinheiro suficiente? Vamos explorar essas possibilidades nos próximos capítulos.",
+            "unique_instructions": false
+        },
+        {
+            "id": "algorithm-01",
+            "document": "beginners/logic/02-algorithms.md",
+            "anchor": "Imagine que você precisa ensinar um robô a preparar um copo de suco de laranja.",
+            "title": "Experimento 03 — Construindo um algoritmo",
+            "mode": "dependencies",
+            "question": "Como você organizaria as instruções para preparar um copo de suco de laranja? Lembre-se de que algumas ações dependem de outras, enquanto outras podem acontecer em uma ordem diferente.",
+            "image": "images/logic/orange-juice.svg",
+            "image_alt": "Laranjas, espremedor e copo vazio.",
+            "editor_label": "Seu algoritmo",
+            "button_label": "Executar",
+            "rows": 12,
+            "vocabulary": [
+                {
+                    "action": "pour",
+                    "label": "Colocar o suco no copo",
+                    "aliases": [
+                        "Despejar o suco no copo"
+                    ],
+                    "requires": [
+                        "squeeze",
+                        "get_glass"
+                    ],
+                    "message": "Coloquei o suco no copo."
+                },
+                {
+                    "action": "cut",
+                    "label": "Cortar as laranjas ao meio",
+                    "aliases": [
+                        "Cortar as laranjas"
+                    ],
+                    "requires": [
+                        "wash"
+                    ],
+                    "message": "Cortei as laranjas ao meio."
+                },
+                {
+                    "action": "get_glass",
+                    "label": "Pegar um copo",
+                    "aliases": [
+                        "Pegar o copo"
+                    ],
+                    "requires": [],
+                    "message": "Peguei um copo."
+                },
+                {
+                    "action": "squeeze",
+                    "label": "Espremer as laranjas",
+                    "requires": [
+                        "cut",
+                        "get_juicer"
+                    ],
+                    "message": "Espremi as laranjas."
+                },
+                {
+                    "action": "get_oranges",
+                    "label": "Pegar as laranjas",
+                    "aliases": [
+                        "Pegar laranjas"
+                    ],
+                    "requires": [],
+                    "message": "Peguei as laranjas."
+                },
+                {
+                    "action": "finish",
+                    "label": "Finalizar a tarefa",
+                    "aliases": [
+                        "Encerrar a tarefa"
+                    ],
+                    "requires": [
+                        "pour"
+                    ],
+                    "message": "O suco está pronto."
+                },
+                {
+                    "action": "wash",
+                    "label": "Lavar as laranjas",
+                    "requires": [
+                        "get_oranges"
+                    ],
+                    "message": "Lavei as laranjas."
+                },
+                {
+                    "action": "get_juicer",
+                    "label": "Pegar o espremedor",
+                    "requires": [],
+                    "message": "Peguei o espremedor."
+                }
+            ],
+            "goal": "finish",
+            "success_title": "Você acabou de construir um algoritmo!",
+            "success_message": "Talvez outra pessoa organize algumas instruções de maneira diferente e consiga alcançar o mesmo resultado. Na programação, nem sempre existe uma única maneira de resolver um problema.",
+            "reflection": "Experimente mudar a posição de algumas instruções e descubra se seu algoritmo continua funcionando.",
+            "unique_instructions": true
+        }
+    ]
+}
