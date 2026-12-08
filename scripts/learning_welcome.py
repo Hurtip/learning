@@ -81,7 +81,7 @@ def create_hero(title, reading):
 <div class="hurtip-welcome-hero">
 
     <img
-        src="../../assets/images/welcome.svg"
+        src="../assets/images/welcome.svg"
         class="hurtip-welcome-illustration"
         alt="Curiosidade, lógica, conhecimento e programação"
     >
