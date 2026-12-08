@@ -64,6 +64,7 @@ extra_css:
   - assets/stylesheets/learning-next-steps.css
   - assets/stylesheets/welcome.css
   - assets/stylesheets/illustrations.css
+  - assets/stylesheets/logic-simulator.css
 
 extra_javascript:
   - assets/javascripts/progress.js
@@ -71,6 +72,8 @@ extra_javascript:
   - assets/javascripts/achievements.js
   - assets/javascripts/challenges.js
   - assets/javascripts/learning-next-steps.js
+  - assets/javascripts/logic-simulator.js
+  - assets/javascripts/logic-simulator-ui.js
 
 nav:
   - Hurtip Learning: index.md

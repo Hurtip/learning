@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 720 260"
+     role="img"
+     aria-labelledby="title">
+
+    <title id="title">Bilhete vazio com um lapis</title>
+
+    <g transform="rotate(-3 360 130)">
+        <rect x="184" y="31" width="360" height="210"
+              rx="5" fill="#000" opacity=".16"/>
+
+        <rect x="180" y="24" width="360" height="210"
+              rx="4" fill="#eee6d0"/>
+
+        <path d="M200 60 H520 M200 92 H520
+                 M200 124 H520 M200 156 H520
+                 M200 188 H520 M200 220 H520"
+              stroke="#b8af99" opacity=".5"/>
+
+        <rect x="310" y="10" width="100" height="30"
+              rx="2" fill="#c4ad70" opacity=".8"/>
+    </g>
+
+    <g transform="rotate(25 565 145)">
+        <rect x="558" y="75" width="14" height="130"
+              rx="2" fill="#d4a72c"/>
+
+        <rect x="563" y="94" width="4" height="111"
+              fill="#b68b24"/>
+
+        <rect x="558" y="75" width="14" height="18"
+              rx="2" fill="#d88a8a"/>
+
+        <rect x="558" y="93" width="14" height="8"
+              fill="#a8a8a8"/>
+
+        <path d="M558 205 L565 226 L572 205 Z"
+              fill="#d8c4a0"/>
+
+        <path d="M562 217 L565 226 L568 217 Z"
+              fill="#343a48"/>
+    </g>
+</svg>

@@ -196,9 +196,9 @@
         {
             id: "autodidact",
             icon: "graduation",
-            color: "gold",
+            color: "platinum",
             name: "Autodidata",
-            description: "Jornada inicial completa",
+            description: "Aprendizado independente",
             trigger: "journey",
             message: "Você construiu seu próprio caminho!",
         },
@@ -362,6 +362,7 @@
         return true;
     }
     function renderSidebarAchievements() {
+        hideMedalTooltip();
         const nav = document.querySelector(
             ".md-sidebar--primary .md-nav--primary"
         );
@@ -393,17 +394,21 @@
         showcase.innerHTML = visible.map(item => `
             <span class="hurtip-sidebar-medal"
                   data-achievement-color="${item.color}"
-                  title="${item.name}"
+                  data-achievement-id="${item.id}"
+                  tabindex="0"
                   role="img"
                   aria-label="${item.name}">
                 ${createIcon(item.icon)}
             </span>
         `).join("") + (remaining.length ? `
-            <span class="hurtip-sidebar-medal-more"
-                  title="${remaining.map(item => item.name).join(", ") }"
-                  aria-label="Mais ${remaining.length} medalhas">
+            <button type="button"
+                    class="hurtip-sidebar-medal-more"
+                    data-hurtip-open-achievements
+                    aria-haspopup="dialog"
+                    aria-label="Ver todas as medalhas"
+                    title="Ver todas as medalhas">
                 +${remaining.length}
-            </span>
+            </button>
         ` : "");
     }
 
@@ -435,7 +440,7 @@
                     }"
                          data-achievement-id="${achievement.id}"
                          data-achievement-color="${achievement.color}"
-                         title="${achievement.description}"
+                         ${earned ? 'tabindex="0"' : `title="${achievement.description}"`}
                          aria-label="${achievement.name}: ${
                              earned ? "Conquistada" : "Bloqueada"
                          }">
@@ -451,8 +456,360 @@
                     </div>
                 `;
             }).join("");
+
+            const step = 3;
+
+            let visible = Number(
+                card.dataset.visibleAchievements
+            ) || step;
+
+            let controls = card.querySelector(
+                "[data-hurtip-achievements-controls]"
+            );
+
+            if (!controls) {
+                controls = document.createElement("div");
+                controls.className = "hurtip-achievements-controls";
+                controls.dataset.hurtipAchievementsControls = "";
+
+                controls.innerHTML = `
+                    <button type="button"
+                            class="hurtip-achievements-toggle"
+                            data-achievements-less>
+                        Mostrar menos
+                    </button>
+                    <button type="button"
+                            class="hurtip-achievements-toggle"
+                            data-achievements-more>
+                        Mostrar mais
+                    </button>
+                `;
+
+                grid.after(controls);
+            }
+
+            const more = controls.querySelector(
+                "[data-achievements-more]"
+            );
+
+            const less = controls.querySelector(
+                "[data-achievements-less]"
+            );
+
+            function updateVisibility() {
+                visible = Math.min(
+                    visible,
+                    ACHIEVEMENTS.length
+                );
+
+                card.dataset.visibleAchievements = visible;
+
+                Array.from(grid.children).forEach(
+                    (medal, index) => {
+                        medal.hidden = index >= visible;
+                    }
+                );
+
+                more.hidden = visible >= ACHIEVEMENTS.length;
+                less.hidden = visible <= step;
+                controls.hidden = more.hidden && less.hidden;
+            }
+
+            more.onclick = () => {
+                visible += step;
+                updateVisibility();
+            };
+
+            less.onclick = () => {
+                visible = step;
+                updateVisibility();
+            };
+
+            updateVisibility();
         }
     }
+
+    let medalTooltip = null;
+    let activeMedal = null;
+
+    function hideMedalTooltip() {
+        activeMedal?.removeAttribute("aria-describedby");
+        medalTooltip?.remove();
+
+        medalTooltip = null;
+        activeMedal = null;
+    }
+
+    function showMedalTooltip(target) {
+        const achievement = ACHIEVEMENTS.find(
+            item => item.id === target.dataset.achievementId
+        );
+
+        if (!achievement || !isUnlocked(achievement.id)) {
+            return;
+        }
+
+        if (activeMedal === target && medalTooltip) {
+            return;
+        }
+
+        hideMedalTooltip();
+
+        const saved = unlocked[achievement.id];
+        const date = new Date(saved.unlockedAt);
+
+        const unlockedAt = Number.isNaN(date.getTime())
+            ? "Data indisponível"
+            : date.toLocaleDateString("pt-BR");
+
+        const tooltip = document.createElement("div");
+
+        tooltip.className = "hurtip-medal-tooltip";
+        tooltip.id = "hurtip-medal-tooltip";
+        tooltip.dataset.achievementColor = achievement.color;
+        tooltip.setAttribute("role", "tooltip");
+
+        tooltip.innerHTML = `
+            <div class="hurtip-medal-tooltip-header">
+                ${createIcon(achievement.icon)}
+            </div>
+
+            <div class="hurtip-medal-tooltip-body">
+                <strong>${achievement.name}</strong>
+
+                <p>${achievement.description}</p>
+
+                <p>${achievement.message}</p>
+
+                <div class="hurtip-medal-tooltip-date">
+                    Desbloqueada em ${unlockedAt}
+                </div>
+            </div>
+        `;
+
+        const tooltipContainer =
+            target.closest("dialog[open]") || document.body;
+
+        tooltipContainer.appendChild(tooltip);
+
+        const rect = target.getBoundingClientRect();
+        const width = tooltip.offsetWidth;
+        const height = tooltip.offsetHeight;
+
+        const left = Math.max(
+            12,
+            Math.min(
+                rect.left + rect.width / 2 - width / 2,
+                window.innerWidth - width - 12
+            )
+        );
+
+        const preferredTop = rect.top - height - 12;
+
+        const top = preferredTop >= 12
+            ? preferredTop
+            : Math.max(
+                12,
+                Math.min(
+                    rect.bottom + 12,
+                    window.innerHeight - height - 12
+                )
+            );
+
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+
+        medalTooltip = tooltip;
+        activeMedal = target;
+
+        target.setAttribute(
+            "aria-describedby",
+            tooltip.id
+        );
+    }
+
+    function findInteractiveMedal(target) {
+        return target instanceof Element
+            ? target.closest(
+                ".hurtip-achievement.is-unlocked, " +
+                ".hurtip-sidebar-medal"
+            )
+            : null;
+    }
+
+    document.addEventListener("pointerover", event => {
+        if (event.pointerType === "touch") return;
+
+        const medal = findInteractiveMedal(event.target);
+
+        if (medal) {
+            showMedalTooltip(medal);
+        }
+    });
+
+    document.addEventListener("pointerout", event => {
+        if (
+            activeMedal &&
+            !activeMedal.contains(event.relatedTarget) &&
+            document.activeElement !== activeMedal
+        ) {
+            hideMedalTooltip();
+        }
+    });
+
+    document.addEventListener("focusin", event => {
+        const medal = findInteractiveMedal(event.target);
+
+        if (medal) {
+            showMedalTooltip(medal);
+        }
+    });
+
+    document.addEventListener("focusout", event => {
+        if (event.target === activeMedal) {
+            hideMedalTooltip();
+        }
+    });
+
+    document.addEventListener("click", event => {
+        const medal = findInteractiveMedal(event.target);
+
+        if (medal) {
+            showMedalTooltip(medal);
+        } else {
+            hideMedalTooltip();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            hideMedalTooltip();
+        }
+    });
+
+    window.addEventListener(
+        "scroll",
+        hideMedalTooltip,
+        { passive: true, capture: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        hideMedalTooltip
+    );
+
+
+    function openAchievementsModal() {
+        if (document.querySelector(".hurtip-achievements-modal")) {
+            return;
+        }
+
+        hideMedalTooltip();
+
+        const count = ACHIEVEMENTS.filter(
+            item => isUnlocked(item.id)
+        ).length;
+
+        const dialog = document.createElement("dialog");
+
+        dialog.className = "hurtip-achievements-modal";
+
+        dialog.setAttribute(
+            "aria-labelledby",
+            "hurtip-achievements-modal-title"
+        );
+
+        dialog.innerHTML = `
+            <div class="hurtip-achievements-modal-header">
+                <div>
+                    <h2 id="hurtip-achievements-modal-title">
+                        Suas conquistas
+                    </h2>
+
+                    <p>
+                        ${count} de ${ACHIEVEMENTS.length}
+                        medalhas desbloqueadas
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="hurtip-achievements-modal-close"
+                        aria-label="Fechar conquistas"
+                        autofocus>
+                    &times;
+                </button>
+            </div>
+
+            <div class="hurtip-achievements-modal-grid">
+                ${ACHIEVEMENTS.map(item => {
+                    const earned = isUnlocked(item.id);
+
+                    return `
+                        <div class="hurtip-achievement ${
+                            earned ? "is-unlocked" : ""
+                        }"
+                             data-achievement-id="${item.id}"
+                             data-achievement-color="${item.color}"
+                             ${earned ? 'tabindex="0"' : ""}
+                             aria-label="${item.name}: ${
+                                 earned ? "Conquistada" : "Bloqueada"
+                             }">
+
+                            <span class="hurtip-achievement-icon">
+                                ${createIcon(item.icon)}
+                            </span>
+
+                            <span class="hurtip-achievement-name">
+                                ${item.name}
+                            </span>
+
+                            <span class="hurtip-achievement-description">
+                                ${item.description}
+                            </span>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        dialog.querySelector(
+            ".hurtip-achievements-modal-close"
+        ).addEventListener("click", () => dialog.close());
+
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) {
+                const rect = dialog.getBoundingClientRect();
+
+                if (
+                    event.clientX < rect.left ||
+                    event.clientX > rect.right ||
+                    event.clientY < rect.top ||
+                    event.clientY > rect.bottom
+                ) {
+                    dialog.close();
+                }
+            }
+        });
+
+        dialog.addEventListener("close", () => {
+            hideMedalTooltip();
+            dialog.remove();
+        }, { once: true });
+
+        dialog.showModal();
+    }
+
+    document.addEventListener("click", event => {
+        if (
+            event.target instanceof Element &&
+            event.target.closest("[data-hurtip-open-achievements]")
+        ) {
+            openAchievementsModal();
+        }
+    });
+
     function showNextNotification() {
         if (
             notificationActive ||

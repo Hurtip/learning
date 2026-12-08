@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 720 260"
+     role="img"
+     aria-labelledby="title">
+
+    <title id="title">Bilhete da mãe</title>
+
+    <g transform="rotate(-3 360 130)">
+
+        <rect x="184" y="31" width="360" height="210"
+              rx="5" fill="#000000" opacity=".16"/>
+
+        <rect x="180" y="24" width="360" height="210"
+              rx="4" fill="#eee6d0"/>
+
+        <path d="M200 88 H520 M200 122 H520
+                 M200 156 H520 M200 190 H520"
+              stroke="#c4bca5" opacity=".45"/>
+
+        <rect x="310" y="10" width="100" height="30"
+              rx="2" fill="#c4ad70" opacity=".8"/>
+
+        <g fill="#343a48" font-family="cursive"
+           font-style="italic">
+
+            <text x="205" y="78" font-size="23">Filho,</text>
+
+            <text x="360" y="116" font-size="26"
+                  text-anchor="middle">Comprar um suco</text>
+
+            <text x="360" y="150" font-size="26"
+                  text-anchor="middle">de laranja.</text>
+
+            <text x="510" y="209" font-size="22"
+                  text-anchor="end">Mãe</text>
+
+        </g>
+
+    </g>
+
+</svg>

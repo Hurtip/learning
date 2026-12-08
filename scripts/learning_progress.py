@@ -214,22 +214,58 @@ def update_chapter(directory, chapter):
 
     content = remove_generated_content(
         document.read_text(encoding="utf-8")
+    ).rstrip()
+
+    completion = create_generated_block(
+        create_completion_button(chapter)
     )
 
-    controls = (
+    progress = create_generated_block(
         create_progress_card()
-        + "\n\n"
-        + create_completion_button(chapter)
     )
 
-    block = create_generated_block(controls)
+    # Locate the final chapter navigation.
+    navigation = list(re.finditer(
+        r"(?m)^\[(?:Anterior:|Voltar ao módulo|Próximo:)",
+        content,
+    ))
 
-    updated = (
-        content.rstrip()
-        + "\n\n"
-        + block
-        + "\n"
-    )
+    if navigation:
+        position = navigation[-1].start()
+
+        # Preserve the separator above the navigation.
+        before = content[:position].rstrip()
+        separator = re.search(
+            r"(?m)^---[ \t]*$",
+            before,
+        )
+
+        if separator and before[separator.end():].strip() == "":
+            position = separator.start()
+
+        updated = (
+            content[:position].rstrip()
+            + "\n\n"
+            + completion
+            + "\n\n"
+            + content[position:].lstrip()
+            + "\n\n"
+            + progress
+            + "\n"
+        )
+    else:
+        updated = (
+            content
+            + "\n\n"
+            + completion
+            + "\n\n"
+            + progress
+            + "\n"
+        )
+
+        print(
+            f"[WARNING] Navigation not found: {document.name}"
+        )
 
     document.write_text(
         updated,
