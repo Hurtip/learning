@@ -5,7 +5,7 @@ hide:
 
 <div class="hurtip-certificate-hero">
 
-    <img src="../assets/images/certificate-recognition.svg"
+    <img src="assets/images/certificate-recognition.svg"
          class="hurtip-certificate-illustration"
          alt=""
          width="340"

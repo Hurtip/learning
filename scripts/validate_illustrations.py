@@ -1,4 +1,4 @@
-"""Validate educational illustration paths in the built site."""
+"""Validate local image paths across the built learning site."""
 
 from pathlib import Path
 from html.parser import HTMLParser
@@ -10,27 +10,15 @@ SITE = ROOT / "site"
 BASE_URL = "https://hurtip.github.io/learning/"
 
 
-class IllustrationParser(HTMLParser):
+class ImageParser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.inside_illustration = False
         self.images = []
 
     def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-
-        if tag == "figure":
-            classes = attrs.get("class", "").split()
-            self.inside_illustration = (
-                "hurtip-learning-illustration" in classes
-            )
-
-        if tag == "img" and self.inside_illustration:
-            self.images.append(attrs.get("src", ""))
-
-    def handle_endtag(self, tag):
-        if tag == "figure":
-            self.inside_illustration = False
+        if tag == "img":
+            attributes = dict(attrs)
+            self.images.append(attributes.get("src", "").strip())
 
 
 def main():
@@ -39,10 +27,15 @@ def main():
 
     errors = []
     checked = 0
+    skipped = 0
+
+    base = urlsplit(BASE_URL)
+    site_root = SITE.resolve()
 
     for document in sorted(SITE.rglob("*.html")):
-        parser = IllustrationParser()
+        parser = ImageParser()
         parser.feed(document.read_text(encoding="utf-8"))
+        parser.close()
 
         relative = document.relative_to(SITE).as_posix()
 
@@ -52,43 +45,76 @@ def main():
         page_url = urljoin(BASE_URL, relative)
 
         for image in parser.images:
-            checked += 1
+            if not image:
+                errors.append(
+                    f"{relative}: Empty image source"
+                )
+                continue
 
             resolved = urljoin(page_url, image)
             parsed = urlsplit(resolved)
-            base = urlsplit(BASE_URL)
+
+            # Embedded images do not require local files.
+            if parsed.scheme == "data":
+                skipped += 1
+                continue
+
+            # External images are outside local validation.
+            if (
+                parsed.scheme in ("http", "https")
+                and parsed.netloc != base.netloc
+            ):
+                skipped += 1
+                continue
+
+            checked += 1
 
             if (
-                not image
+                parsed.scheme not in ("http", "https")
                 or parsed.netloc != base.netloc
                 or not parsed.path.startswith(base.path)
             ):
-                errors.append(f"{relative}: {image}")
+                errors.append(
+                    f"{relative}: Invalid path: {image}"
+                )
                 continue
 
-            asset = unquote(parsed.path[len(base.path):])
-            target = SITE / asset
+            asset = unquote(
+                parsed.path[len(base.path):]
+            )
+
+            target = (SITE / asset).resolve()
+
+            if not target.is_relative_to(site_root):
+                errors.append(
+                    f"{relative}: Path outside site: {image}"
+                )
+                continue
 
             if not target.is_file():
-                errors.append(f"{relative}: {image}")
+                errors.append(
+                    f"{relative}: Missing image: {image}"
+                )
                 continue
 
             print(f"[OK] {relative or '/'} -> {image}")
 
-    print(f"\nIllustrations checked: {checked}")
-
-    if not checked:
-        raise SystemExit("[ERROR] No illustrations found")
+    print(f"\nLocal images checked: {checked}")
+    print(f"External or embedded images skipped: {skipped}")
+    print(f"Invalid images: {len(errors)}")
 
     if errors:
         for error in errors:
             print(f"[ERROR] {error}")
 
         raise SystemExit(
-            f"[FAILED] {len(errors)} invalid illustration paths"
+            f"[FAILED] {len(errors)} invalid image paths"
         )
 
-    print("[OK] All illustration paths are valid")
+    if not checked:
+        raise SystemExit("[ERROR] No local images found")
+
+    print("[OK] All local image paths are valid")
 
 
 if __name__ == "__main__":
