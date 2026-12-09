@@ -463,7 +463,7 @@ def create_explore_pages(destination):
             other_areas.append(f"""
 <a class="hurtip-explore-other"
    href="../{other_id}/">
-    <img src="../../assets/images/explore/{other_id}.svg"
+    <img src="../assets/images/explore/{other_id}.svg"
          alt="" width="48" height="48">
     <span>{other_name}</span>
 </a>
@@ -485,7 +485,7 @@ hide:
 <div class="hurtip-explore-hero">
 
     <img class="hurtip-explore-illustration"
-         src="../../assets/images/explore/{area_id}.svg"
+         src="../assets/images/explore/{area_id}.svg"
          alt="" width="180" height="180">
 
     <span class="hurtip-explore-eyebrow">
